@@ -120,7 +120,7 @@ Planned server pieces, <b>not live yet</b>: chamber SRT/RTMP ingest, edge manife
 /* Config hooks: fill endpoints when server pieces go live. Empty = honestly off. */
 const BLUEBACK_TV_CONFIG={playoutStateUrl:"",scheduleApiUrl:"",asrCaptionsUrl:"",qoeBeaconUrl:"",ingestStatusUrl:""};
 const CHANNELS=[
- {n:1,name:"Blueback Main",desc:"Flagship news, council, community",url:""},
+ {n:1,name:"Blueback Main",desc:"Flagship news, council, community — DEMO feed until launch",url:"https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8"},
  {n:2,name:"Blueback Radio TV",desc:"Radio on camera — no 24/7 stream URL yet",url:""},
  {n:3,name:"Civic Record TV",desc:"Tuesday committees, Thursday council explained",url:""},
  {n:4,name:"SomethingGood KC",desc:"My Gifted Hands Catering on screen",url:""},
@@ -244,4 +244,4 @@ document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(document
  if(ch)tune(+ch[1]);if(m&&activeDeck==='A')deckA.currentTime=+m[1];})();
 renderChannels('');renderEPG();setInterval(renderEPG,60000);Failover.set(3,'');
 </script>
-</body></html>
+<script>window.addEventListener("load",()=>setTimeout(()=>{try{tune(1)}catch(e){}},600));</script></body></html>
