@@ -179,7 +179,12 @@ ul,ol{list-style-position:inside;padding:0}
 <button class="btn">Submit milestone</button><p class="src" id="msMsg"></p></form>
 </section>
 
-<section class="card" id="games"><div class="tag">Games</div><h2>Truck It Up</h2><p class="byline">by Howard Rice Media</p><p>Browser mini-game edition. The full <b>Truck It Up: Freight Run</b> is Howard's board/app game — this is the front-porch version: roll the dice, haul freight from Kansas City, deliver, get paid, watch your fuel.</p><div id="tiu" style="max-width:720px;margin:auto"><div id="tiuRoute" style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:12px 0"></div><p id="tiuStatus" style="font-weight:700"></p><p id="tiuStats"></p><p><button class="btn" style="min-height:56px;min-width:160px;font-size:18px" onclick="tiuRoll()">🎲 Roll Dice</button> <button class="btn ghost" style="min-height:56px" onclick="tiuReset()">New Run</button></p><p class="src">Deliver 3 loads before fuel runs out. Landing on a city with freight picks it up; deliver to the marked city to get paid.</p></div><h3>KC trivia corner</h3>
+<section class="card" id="games"><div class="tag">Games</div><h2>Truck It Up</h2><p class="byline">by Howard Rice Media</p><p><b>An EDUCATION game</b> — math, geography, money, and road-sign/logistics lessons woven into play. Browser mini-game edition; the full <b>Truck It Up: Freight Run</b> is Howard's board/app game and companion to his CDL study guide <b>PTX</b>. Roll, haul freight from Kansas City, deliver, answer a Freight Math card, get paid, watch your fuel.</p><div id="tiu" style="max-width:720px;margin:auto"><div id="tiuRoute" style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:12px 0"></div><p id="tiuStatus" style="font-weight:700"></p><p id="tiuStats"></p><p><button class="btn" style="min-height:56px;min-width:160px;font-size:18px" onclick="tiuRoll()">🎲 Roll Dice</button> <button class="btn ghost" style="min-height:56px" onclick="tiuReset()">New Run</button></p><p class="src">Deliver 3 loads before fuel runs out. Landing on a city with freight picks it up; deliver to the marked city to get paid.</p></div><div style="max-width:720px;margin:16px auto;border:1px solid #283754;border-radius:14px;padding:16px;background:#101b2e">
+<div class="tag">The Book Behind the Game</div><h3>PTX: Your Comprehensive Guide to Mastering the CDL Test</h3>
+<p>By Howard S. Rice · Paperback · ISBN 9798210659606. Truck It Up is its companion game — freight math, geography, money, and logistics, learned by playing.</p>
+<p><a class="btn" href="https://www.booksamillion.com/p/Ptx/Howard-S-Rice/9798210659606" target="_blank" rel="noopener">Get PTX at Books-A-Million</a>
+<a class="btn ghost" href="https://bluebackradio.com/games" target="_blank" rel="noopener">Games & the PTX Book on Blueback Radio</a></p>
+<p class="src">Full game: one rig, $50,000, Kansas City start, first to $1 million — 24 stops Omaha to Atlanta, Freight Math cards, flat tires, storms, jail. Play the full Truck It Up: Freight Run via Blueback Radio.</p></div><h3>KC trivia corner</h3>
 <p id="quizQ"></p><div id="quizOpts"></div><p class="src" id="quizMsg"></p>
 <h3>Mini crossword — clues</h3>
 <p>1. 18th & ___ (4) &nbsp; 2. River at KC (8) &nbsp; 3. Corridor avenue (8) &nbsp; 4. Chiefs' home (8)</p>
@@ -265,11 +270,16 @@ function tiuReset(){tiu={pos:0,fuel:20,money:0,loads:0,carrying:-1,dest:-1,over:
 function tiuRoll(){if(tiu.over){tiuMsg('Run over. Hit New Run and haul again.');return;}
  const d=1+Math.floor(Math.random()*6);tiu.fuel-=d;tiu.pos=Math.min(tiu.pos+d,TIU_STOPS.length-1);
  let m=`Rolled ${d}. Rolled into ${TIU_STOPS[tiu.pos]}.`;
- if(tiu.carrying>=0&&tiu.pos===tiu.dest){const pay=150+50*tiu.loads;tiu.money+=pay;tiu.loads++;tiu.carrying=-1;tiu.dest=-1;m+=` Delivered! Paid $${pay}.`;}
+ if(tiu.carrying>=0&&tiu.pos===tiu.dest){const pay=150+50*tiu.loads;tiu.money+=pay;tiu.loads++;tiu.carrying=-1;tiu.dest=-1;m+=` Delivered! Paid $${pay}.`;tiuMath();}
  else if(tiu.carrying<0&&tiu.pos>0&&tiu.pos<TIU_STOPS.length-1){tiu.carrying=tiu.pos;tiu.dest=Math.min(tiu.pos+2,TIU_STOPS.length-1);m+=` Picked up freight for ${TIU_STOPS[tiu.dest]}.`;}
  if(tiu.loads>=3){tiu.over=true;m+=` 🏆 You win — 3 loads delivered, $${tiu.money} earned. Truck It Up!`;}
  else if(tiu.fuel<=0){tiu.over=true;m+=` Out of fuel with ${tiu.loads}/3 loads. The road wins this time.`;}
  else if(tiu.pos>=TIU_STOPS.length-1){tiu.pos=0;m+=' Back at the KC yard, tank topped +6 fuel.';tiu.fuel+=6;}
  tiuMsg(m);}
+
+function tiuMath(){const a=2+Math.floor(Math.random()*8),b=2+Math.floor(Math.random()*8);
+ const ans=prompt(`FREIGHT MATH (PTX lesson): A load pays $${a*10} per mile for ${b} miles. Total pay?`);
+ if(ans!==null&&parseInt(ans)===a*10*b){tiu.money+=50;tiuMsg(`Right — $${a*10*b}. Bonus $50. Math is money on the road.`);}
+ else tiuMsg(`Freight Math answer: $${a*10} x ${b} = $${a*10*b}. Next load, you got it.`);}
 window.addEventListener('load',tiuReset);
 </script></body></html>
