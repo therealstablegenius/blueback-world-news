@@ -1,0 +1,211 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blueback TV — Howard Rice Media</title>
+<meta name="description" content="Blueback TV: Kansas City on air. Local, Regional, National — print, web, radio, and now television. A Howard Rice Media publication.">
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
+<style>
+:root{--bg:#0a101d;--panel:#101b2e;--line:#283754;--text:#f3f7ff;--muted:#bac9e1;--accent:#83baff}
+*{box-sizing:border-box;text-align:center}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Georgia,serif;display:flex;flex-direction:column;align-items:center}
+a{color:var(--accent)}
+header,main,footer,#topbar{width:100%;max-width:960px;margin-left:auto;margin-right:auto}
+header,main,footer{padding:16px}
+#topbar{position:sticky;top:0;z-index:50;background:#0a101d;border-bottom:2px solid #83baff;padding:10px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;font-weight:700}
+#topbar a{color:#f3f7ff;text-decoration:none;padding:7px 12px;border:1px solid #283754;border-radius:999px;background:#101b2e}
+#topbar a:hover,#topbar a.on{color:#0a101d;background:#83baff}
+h1{font-size:clamp(38px,8vw,72px);margin:6px 0}h1 .b{color:var(--accent)}
+.kicker{letter-spacing:.25em;text-transform:uppercase;font:12px Arial;color:var(--muted)}
+.mission{color:var(--muted);font-style:italic}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin:0 auto 16px}
+.tag{font:700 11px Arial;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+.byline{color:var(--accent);font-weight:700}
+p{line-height:1.55}.src{font:12px Arial;color:var(--muted)}
+.stage{position:relative;background:#000;border:2px solid var(--accent);border-radius:16px;overflow:hidden;aspect-ratio:16/9;width:100%}
+video{width:100%;height:100%;display:block;background:#000}
+.slate{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:24px;background:radial-gradient(ellipse at center,#101b2e 0%,#0a101d 75%)}
+.slate .big{font-size:clamp(30px,6vw,54px);margin:0}.slate .big .b{color:var(--accent)}
+.livebadge{display:inline-block;background:#c0392b;color:#fff;font:700 12px Arial;padding:4px 12px;border-radius:999px;letter-spacing:.15em}
+.controls{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0}
+button,.btn{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:11px 18px;font:700 14px Arial;cursor:pointer;min-height:44px;text-decoration:none;display:inline-block}
+button:hover,button.on{color:#0a101d;background:var(--accent);border-color:var(--accent)}
+input[type=range]{accent-color:var(--accent);width:130px}
+input[type=url],input[type=search]{width:100%;max-width:640px;padding:13px;border-radius:10px;border:1px solid var(--line);background:#0d1626;color:var(--text);font:16px Arial;margin:6px auto;display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.chan{cursor:pointer}.chan:hover{border-color:var(--accent)}.chan.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+table{width:100%;border-collapse:collapse;font:14px Arial;margin:0 auto}td,th{padding:9px;border-bottom:1px solid var(--line)}
+tr.now td{color:var(--accent);font-weight:700}
+kbd{background:#0d1626;border:1px solid var(--line);border-radius:6px;padding:2px 8px;font:12px Arial}
+#stats{font:12px monospace;color:var(--muted);white-space:pre-wrap}
+footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+</style></head><body>
+<nav id="topbar">
+<a href="index.html">Front Page</a><a href="index.html#sec-Local">Local</a><a href="index.html#sec-Regional">Regional</a><a href="index.html#sec-National">National</a><a href="index.html#sec-World">World</a><a href="index.html#sec-Music">Music</a><a href="index.html#sec-Theater">Theater</a><a href="index.html#sec-Sports">Sports</a><a href="index.html#sec-Civic">Civic</a><a href="index.html#sec-Housing">Housing</a><a href="index.html#sec-Youth">Youth</a><a href="high-school.html">High School</a><a href="college.html">College</a><a href="committees.html">Standing Committees</a><a href="blueback-tv.html" class="on">Blueback TV</a><a href="https://bluebackradio.com">Listen Live</a><a href="issue-0-print.html">E-Edition</a>
+</nav>
+<header>
+<div class="kicker">A Howard Rice Media Publication</div>
+<h1><span class="b">Blueback</span> TV</h1>
+<p class="mission">From Kansas City's Urban Core to the world — local, regional, national. Print · Web · Radio · Television.</p>
+<p id="clock" class="byline"></p>
+</header>
+<main>
+<section class="card" style="border-color:var(--accent)">
+<div class="stage" id="stage">
+<video id="player" playsinline crossorigin="anonymous"></video>
+<div class="slate" id="slate">
+<p class="big"><span class="b">Blueback</span> TV</p>
+<p id="slateText">The record, opened — on air.</p>
+<p class="src" id="slateSub">Pick a channel below. Channels marked “stream pending” light up the moment their feed is connected — no fake signal, ever.</p>
+</div>
+</div>
+<p><span id="nowBadge"></span> <b id="nowTitle">No channel selected</b></p>
+<p class="src" id="nowSub"></p>
+<div class="controls">
+<button id="btnPlay" title="Play / Pause (Space)">▶ Play</button>
+<button id="btnBack" title="Back 10 seconds (←)">⏪ 10s</button>
+<button id="btnFwd" title="Forward 10 seconds (→)">10s ⏩</button>
+<button id="btnLive" title="Jump to live edge (L)">● Live</button>
+<button id="btnMute" title="Mute (M)">🔊</button>
+<input type="range" id="vol" min="0" max="100" value="80" aria-label="Volume">
+<button id="btnCC" title="Captions (C)">CC</button>
+<button id="btnPiP" title="Picture in picture (P)">PiP</button>
+<button id="btnFull" title="Fullscreen (F)">⛶ Fullscreen</button>
+<button id="btnStats" title="Stream stats (S)">Stats</button>
+</div>
+<div class="controls" id="qualityRow"></div>
+<p id="stats" class="hide" style="display:none"></p>
+<p class="src">Keyboard: <kbd>Space</kbd> play · <kbd>←</kbd><kbd>→</kbd> seek · <kbd>↑</kbd><kbd>↓</kbd> volume · <kbd>M</kbd> mute · <kbd>F</kbd> fullscreen · <kbd>P</kbd> PiP · <kbd>C</kbd> captions · <kbd>L</kbd> live · <kbd>1–9</kbd> channels</p>
+</section>
+
+<section class="card">
+<div class="tag">Channel Guide</div><h2>Channels</h2>
+<input type="search" id="finder" placeholder="Find a channel or show…" aria-label="Find a channel">
+<div class="grid" id="channels"></div>
+</section>
+
+<section class="card">
+<div class="tag">Program Guide</div><h2>Today on Blueback</h2>
+<table id="epg"><tr><th>Time (Central)</th><th>Program</th><th>Channel</th></tr></table>
+<p class="src">Schedule slots are the Blueback program day. Times Central; the guide highlights what is on now.</p>
+</section>
+
+<section class="card">
+<div class="tag">Your Own Feed</div><h2>Play a stream</h2>
+<p>Have an HLS (.m3u8) or MP4 feed of your own? Paste it and Blueback TV plays it with the full player — captions, PiP, quality, the works.</p>
+<input type="url" id="customUrl" placeholder="https://example.com/stream.m3u8" aria-label="Stream URL">
+<div class="controls"><button id="btnCustom">▶ Play this stream</button></div>
+<p class="src">Your feed stays in your browser. Nothing is uploaded or stored.</p>
+</section>
+
+<section class="card">
+<div class="tag">Sleep Timer</div><h2>Drift off to Kansas City</h2>
+<div class="controls">
+<button data-sleep="0">Off</button><button data-sleep="15">15 min</button><button data-sleep="30">30 min</button><button data-sleep="60">60 min</button>
+</div>
+<p class="src" id="sleepNote"></p>
+</section>
+</main>
+<footer>
+<p><b>Blueback TV</b> — built on Howard Rice Media's own television work: the SomethingGood channel player and IPTV headend (guide, captions, DVR-style seek, low-latency HLS) and Dreamcatchers TV, folded into one player.</p>
+<p>Publisher disclosure: Blueback World News is published by Howard Rice, a candidate for 3rd District In-District and a City of Kansas City employee.</p>
+</footer>
+<script>
+const CHANNELS=[
+ {n:1,name:"Blueback Main",desc:"The flagship: news, council, community. Stream pending — connects when the Blueback feed goes live.",url:"",live:false},
+ {n:2,name:"Blueback Radio TV",desc:"Blueback Radio on camera: hosts, guests, the Urban Core talking. Stream pending — radio has no 24/7 stream URL yet.",url:"",live:false},
+ {n:3,name:"Civic Record TV",desc:"Tuesday committees and Thursday council, explained in plain English. Watch the record being made.",url:"",live:false},
+ {n:4,name:"SomethingGood KC",desc:"Soul food from scratch, pop-ups and events — My Gifted Hands Catering on screen. Stream pending.",url:"",live:false},
+ {n:5,name:"Dreamcatchers",desc:"Dreamcatchers TV: stories, voice, and the dream book. Stream pending.",url:"",live:false},
+ {n:6,name:"Youth & Schools",desc:"Asia Abernathy (UMKC) and Aila Abernathy (Kauffman School) report. Stream pending.",url:"",live:false}
+];
+const EPG=[
+ ["6:00 AM","Morning Record — overnight headlines","Blueback Main"],
+ ["9:00 AM","Tuesday Committees / Civic Record","Civic Record TV"],
+ ["12:00 PM","Midday Kansas City","Blueback Main"],
+ ["2:00 PM","Thursday Council (observe) / Civic Record","Civic Record TV"],
+ ["5:00 PM","SomethingGood Kitchen","SomethingGood KC"],
+ ["6:00 PM","Blueback Evening News","Blueback Main"],
+ ["7:00 PM","Youth & Schools Report","Youth & Schools"],
+ ["8:00 PM","Blueback Radio TV — live conversation","Blueback Radio TV"],
+ ["10:00 PM","Dreamcatchers","Dreamcatchers"],
+ ["11:00 PM","Late Record — the day in review","Blueback Main"]
+];
+const v=document.getElementById('player'),slate=document.getElementById('slate');
+let hls=null,current=null,sleepTimer=null;
+const $=id=>document.getElementById(id);
+function tick(){const d=new Date();$('clock').textContent=d.toLocaleString('en-US',{timeZone:'America/Chicago',weekday:'long',month:'long',day:'numeric',hour:'numeric',minute:'2-digit',second:'2-digit'})+' Central';}
+tick();setInterval(tick,1000);
+function renderChannels(filter){
+ const f=(filter||'').toLowerCase();
+ $('channels').innerHTML=CHANNELS.filter(c=>!f||(c.name+' '+c.desc).toLowerCase().includes(f)).map(c=>
+  `<article class="card chan ${current===c.n?'on':''}" onclick="tune(${c.n})"><div class="tag">Channel ${c.n}${c.live?' · Live':' · Stream pending'}</div><h3>${c.name}</h3><p>${c.desc}</p><button>${c.url?'▶ Watch':'Stand by'}</button></article>`).join('')
+  ||'<p>No channel matches. Try “civic” or “youth”.</p>';
+}
+function renderEPG(){
+ const now=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Chicago'}));
+ const mins=now.getHours()*60+now.getMinutes();let cur=-1;
+ EPG.forEach((e,i)=>{const m=e[0].match(/(\d+):(\d+) (AM|PM)/);let h=+m[1]%12;if(m[3]==='PM')h+=12;if(h*60+ +m[2]<=mins)cur=i;});
+ $('epg').innerHTML='<tr><th>Time (Central)</th><th>Program</th><th>Channel</th></tr>'+EPG.map((e,i)=>
+  `<tr class="${i===cur?'now':''}"><td>${e[0]}${i===cur?' · ON NOW':''}</td><td>${e[1]}</td><td>${e[2]}</td></tr>`).join('');
+}
+function stopStream(){if(hls){hls.destroy();hls=null;}v.removeAttribute('src');v.load();$('qualityRow').innerHTML='';}
+function playUrl(url,title,sub){
+ stopStream();current=null;renderChannels($('finder').value);
+ $('nowBadge').innerHTML='<span class="livebadge">LIVE</span>';$('nowTitle').textContent=title;$('nowSub').textContent=sub||'';
+ slate.style.display='none';
+ if(/\.m3u8($|\?)/.test(url)&&window.Hls&&Hls.isSupported()){
+  hls=new Hls({lowLatencyMode:true,backBufferLength:90});
+  hls.loadSource(url);hls.attachMedia(v);
+  hls.on(Hls.Events.MANIFEST_PARSED,()=>{v.play().catch(()=>{});renderQuality();});
+  hls.on(Hls.Events.ERROR,(e,d)=>{if(d.fatal){$('nowSub').textContent='Stream error — check the feed and try again.';}});
+ }else{v.src=url;v.play().catch(()=>{});}
+ localStorage.setItem('bluebacktv-last',JSON.stringify({url,title}));
+}
+function renderQuality(){
+ if(!hls||!hls.levels||hls.levels.length<2)return;
+ $('qualityRow').innerHTML='<button data-q="-1" class="on">Auto</button>'+hls.levels.map((l,i)=>`<button data-q="${i}">${l.height?l.height+'p':Math.round(l.bitrate/1000)+'k'}</button>`).join('');
+ $('qualityRow').querySelectorAll('button').forEach(b=>b.onclick=()=>{hls.currentLevel=+b.dataset.q;
+  $('qualityRow').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));});
+}
+function tune(n){
+ const c=CHANNELS.find(x=>x.n===n);if(!c)return;current=n;renderChannels($('finder').value);
+ if(c.url){playUrl(c.url,c.name,c.desc);current=n;renderChannels($('finder').value);return;}
+ stopStream();slate.style.display='flex';
+ $('slateText').textContent=c.name;$('slateSub').textContent=c.desc;
+ $('nowBadge').innerHTML='';$('nowTitle').textContent=c.name+' — stream pending';$('nowSub').textContent='Honest slate: no feed connected yet. Paste your own stream below, or check back when this channel lights up.';
+}
+$('finder').addEventListener('input',e=>renderChannels(e.target.value));
+$('btnCustom').onclick=()=>{const u=$('customUrl').value.trim();if(u)playUrl(u,'Your stream',u);};
+function togglePlay(){if(!v.src&&!hls)return;v.paused?v.play():v.pause();}
+$('btnPlay').onclick=togglePlay;
+v.addEventListener('play',()=>$('btnPlay').textContent='⏸ Pause');
+v.addEventListener('pause',()=>$('btnPlay').textContent='▶ Play');
+$('btnBack').onclick=()=>v.currentTime=Math.max(0,v.currentTime-10);
+$('btnFwd').onclick=()=>v.currentTime+=10;
+$('btnLive').onclick=()=>{if(v.seekable.length)v.currentTime=v.seekable.end(v.seekable.length-1);v.play().catch(()=>{});};
+$('vol').oninput=e=>{v.volume=e.target.value/100;v.muted=false;};
+$('btnMute').onclick=()=>{v.muted=!v.muted;$('btnMute').textContent=v.muted?'🔇':'🔊';};
+$('btnCC').onclick=()=>{const t=v.textTracks;for(let i=0;i<t.length;i++)t[i].mode=t[i].mode==='showing'?'hidden':'showing';
+ $('btnCC').classList.toggle('on',t.length&&t[0].mode==='showing');};
+$('btnPiP').onclick=async()=>{try{document.pictureInPictureElement?await document.exitPictureInPicture():await v.requestPictureInPicture();}catch(e){}};
+$('btnFull').onclick=()=>{const s=$('stage');document.fullscreenElement?document.exitFullscreen():s.requestFullscreen&&s.requestFullscreen();};
+$('btnStats').onclick=()=>{const el=$('stats');const show=el.style.display==='none';el.style.display=show?'block':'none';
+ if(show)el.textContent=`resolution ${v.videoWidth}x${v.videoHeight} · buffered ${v.buffered.length?v.buffered.end(v.buffered.length-1).toFixed(1):0}s · position ${v.currentTime.toFixed(1)}s`+(hls?` · level ${hls.currentLevel} · bandwidth ${Math.round(hls.bandwidthEstimate/1000)} kbps`:'');};
+document.querySelectorAll('[data-sleep]').forEach(b=>b.onclick=()=>{clearTimeout(sleepTimer);const m=+b.dataset.sleep;
+ document.querySelectorAll('[data-sleep]').forEach(x=>x.classList.toggle('on',x===b));
+ if(m){sleepTimer=setTimeout(()=>{v.pause();$('sleepNote').textContent='Sleep timer paused the player. Rest well, Kansas City.';},m*60000);
+  $('sleepNote').textContent='Sleep timer set: '+m+' minutes.';}else $('sleepNote').textContent='';});
+document.addEventListener('keydown',e=>{
+ if(/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;
+ const k=e.key;
+ if(k===' '){e.preventDefault();togglePlay();}
+ else if(k==='ArrowLeft')$('btnBack').click();else if(k==='ArrowRight')$('btnFwd').click();
+ else if(k==='ArrowUp'){e.preventDefault();$('vol').value=Math.min(100,+$('vol').value+10);$('vol').oninput({target:$('vol')});}
+ else if(k==='ArrowDown'){e.preventDefault();$('vol').value=Math.max(0,+$('vol').value-10);$('vol').oninput({target:$('vol')});}
+ else if(k==='m'||k==='M')$('btnMute').click();else if(k==='f'||k==='F')$('btnFull').click();
+ else if(k==='p'||k==='P')$('btnPiP').click();else if(k==='c'||k==='C')$('btnCC').click();
+ else if(k==='l'||k==='L')$('btnLive').click();else if(k==='s'||k==='S')$('btnStats').click();
+ else if(/^[1-9]$/.test(k))tune(+k);
+});
+renderChannels('');renderEPG();setInterval(renderEPG,60000);
+</script>
+</body></html>
