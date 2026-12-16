@@ -39,7 +39,22 @@ table{width:100%;border-collapse:collapse;font:14px Arial}td,th{padding:9px;bord
 <main>
 <div class="card" id="breaking" style="border-color:var(--accent)"><div class="tag">Breaking — Verified Updates</div>
 <p id="breakingText"><b>City Council Thu Dec. 17, 2 PM:</b> stadium MODESA districts, Blue Envelope, building codes, data-center rezoning, $48.8M bonds — 28 items checked against the Clerk Dec. 16. Nothing unverified runs in this box.</p></div>
-<section class="grid"><div id="stories"></div>
+<section class="card" id="cover" style="border-color:var(--accent);padding:0;overflow:hidden">
+<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Kansas_City_Skyline.jpg/960px-Kansas_City_Skyline.jpg" alt="Kansas City skyline" style="width:100%;height:260px;object-fit:cover;display:block">
+<div style="padding:18px"><div class="tag">Cover · Civic Record</div>
+<h2 style="font-size:1.9rem;line-height:1.15">KCMO Ordinances: Tomorrow at City Hall</h2>
+<p class="byline">Written by Howard Rice</p>
+<p>Thursday, Dec. 17, 2:00 PM, Council Chambers. <b>28 ordinances and resolutions</b> — stadium MODESA districts, the Blue Envelope, new building codes, $48.8 million in bonds, reentry money, jail healthcare. Every one explained in layman's terms in our recurring Civic Record: what an ordinance is, what a resolution is, what special actions are, consent vs. debate, and when to show up and speak.</p>
+<p><a class="btn" href="#civic">Read the ordinances</a> <a class="btn ghost" href="#what-is-blueback">What is a Blueback?</a></p>
+<nav style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">
+<a href="#sec-Local">Local</a> · <a href="#sec-Regional">Regional</a> · <a href="#sec-National">National</a> · <a href="#sec-World">World</a> · <a href="#sec-Music">Music</a> · <a href="#sec-Theater">Theater</a> · <a href="#sec-Sports">Sports</a> · <a href="#sec-Civic">Civic</a> · <a href="#sec-Youth">Youth</a> · <a href="#sec-Jobs">Jobs</a> · <a href="#sec-Opinion">Opinion</a> · <a href="#sec-Puzzles">Puzzles</a>
+</nav></div></section>
+<section class="card" id="what-is-blueback" style="border-color:var(--accent)"><div class="tag">The Name</div>
+<h2>What is a Blueback?</h2>
+<p>A <b>blueback</b> — a litigation back — comes from traditional legal and municipal stationery. Before modern folders and electronic filing, clerks, attorneys, and city councils used heavy, folded sheets of <b>blue cotton paper</b> stapled to the back of official ordinances, resolutions, contracts, and court filings. The blueback was the cover that protected the record, carried its title, and told the clerk's office exactly what the document was before anybody opened it.</p>
+<p>Missouri has called its official manual the <b>Blue Book</b> since 1878. Same family, same idea: the official record, bound in blue, open to the public.</p>
+<p>I have been handling bluebacks for years, during my time at City Hall, where the paper lives. That is what this paper is named for. Not a fish. The backing on the record itself — brought out of the clerk's office and put on the corner, so the people who live under those ordinances can read them in plain language.</p>
+<p><b>Blueback World News: the record, opened.</b> Every ordinance, every resolution, every vote — in layman's terms, every week. Policies, not personalities. Receipts, not rumors.</p></section><section class="grid"><div id="stories"></div>
 <aside>
 <div class="card"><div class="tag">Kansas City Now</div>
 <p id="kcClock" style="font-size:1.3rem;font-weight:800;margin:6px 0">—</p>
@@ -98,12 +113,7 @@ table{width:100%;border-collapse:collapse;font:14px Arial}td,th{padding:9px;bord
 <tr><td>Committees</td><td>Tuesdays</td><td>Finance/Public Safety, Neighborhoods, Transportation — where ordinances are shaped.</td></tr></table>
 <p class="src">Verify times on the Clerk calendar before you go; dockets change.</p></section>
 
-<section class="card" id="what-is-blueback" style="border-color:var(--accent)"><div class="tag">The Name</div>
-<h2>What is a Blueback?</h2>
-<p>A <b>blueback</b> — a litigation back — comes from traditional legal and municipal stationery. Before modern folders and electronic filing, clerks, attorneys, and city councils used heavy, folded sheets of <b>blue cotton paper</b> stapled to the back of official ordinances, resolutions, contracts, and court filings. The blueback was the cover that protected the record, carried its title, and told the clerk's office exactly what the document was before anybody opened it.</p>
-<p>Missouri has called its official manual the <b>Blue Book</b> since 1878. Same family, same idea: the official record, bound in blue, open to the public.</p>
-<p>I have been handling bluebacks for years, during my time at City Hall, where the paper lives. That is what this paper is named for. Not a fish. The backing on the record itself — brought out of the clerk's office and put on the corner, so the people who live under those ordinances can read them in plain language.</p>
-<p><b>Blueback World News: the record, opened.</b> Every ordinance, every resolution, every vote — in layman's terms, every week. Policies, not personalities. Receipts, not rumors.</p></section>
+
 <section class="card" id="watchdog" style="border-color:var(--accent)"><div class="tag">Watchdog Series</div>
 <h2>Who owns Kansas City? The sale of city properties</h2>
 <p>86 parcels. $140.8M deficit. Jazz Museum, Health Department, Linwood, East Side lots. We track <b>every parcel, buyer, price, assessed value, and council vote</b> — and print the ledger. Next: mid-January council discussion; each sale needs its own vote.</p>
@@ -182,6 +192,7 @@ date.textContent=new Date().toLocaleDateString(undefined,{weekday:'long',year:'n
 nav.innerHTML=sections.map(s=>`<button data-s="${s}" class="${s==cur?'on':''}">${s}</button>`).join('');
 nav.onclick=e=>{if(e.target.dataset.s){cur=e.target.dataset.s;[...nav.children].forEach(b=>b.classList.toggle('on',b.dataset.s==cur));render()}};
 q.oninput=render;
+function card(s){return `<article class="story"><img src="${photoFor(s[1])}" alt="" loading="lazy" style="width:100%;height:190px;object-fit:cover;border-radius:10px;margin-bottom:10px"><div class="tag">${s[0]}</div><h3>${s[1]}</h3><p class="byline">Written by Howard Rice</p><p>${s[2].slice(0,420)}…</p><button class="btn ghost" onclick="openStory('${s[1].replace(/'/g,"\\'")}')">Read</button></article>`}
 function render(){const t=q.value.toLowerCase();
  const list=STORIES.map((s,i)=>({...s,i})).filter(s=>(cur=="All"||s[0]==cur)&&JSON.stringify(s).toLowerCase().includes(t));
  stories.innerHTML=list.length?list.map((s,n)=>`<article class="card"><div class="tag">${s[0]}</div>${n==0&&cur=="All"&&!t?`<h2>${s[1]}</h2>`:`<h3>${s[1]}</h3>`}<p class="byline">Written by Howard Rice</p><p>${s[2].slice(0,420)}…</p><p class="src">${s[3]}</p><button class="btn ghost" onclick="openStory(${s.i})">Read</button></article>`).join('')
