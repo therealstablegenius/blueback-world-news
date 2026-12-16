@@ -1,34 +1,52 @@
-# KCMO Council — Thu Dec. 17, 2026, 2:00 PM, Council Chambers (+Zoom)
-Checked 2026-12-16 against Clerk legislation search: 28 items.
-Final agenda packet not yet posted; list can change.
+# Ordinances — Dec. 17, 2026 Council FINAL docket
 
-- 261060 Health trust advisor — Hires IMA to advise the city's healthcare trust through 2032, renewals possible. Debate.
-- 261057 Reentry services $600k — More money for helping people coming home from incarceration; total $2.4M. Debate.
-- 261055 Downtown East MODESA — Creates a state tax-incentive development area downtown east. Debate.
-- 261054 Downtown Sports District MODESA — Stadium districts plan + blight findings + first projects, CPKC/Royals areas. Debate.
-- 261032 Blue Envelope (resolution) — Voluntary program so drivers with disabilities can share info safely at traffic stops. Debate.
-- 261046 Aixois Bistro settlement $452k — City settles a business-loss claim. Consent.
-- 261045 Water chlorine instruments $591k — Equipment service to keep drinking water disinfected right. Debate.
-- 261043 2024 building codes — Adopts newer international building codes with KC amendments. Debate.
-- 261048 Utility/golf vehicles — Extends vehicle contracts past $1M through 2030. Debate.
-- 261044 Columbus Park plat — 18 residential lots + tracts near E. 5th & Harrison. Consent.
-- 261042 Jail healthcare contract — Corrections healthcare, over $400k, renewals possible. Debate.
-- 261051 Sports field + homes rezoning — 115 acres near NE 108th: sports field and a home. Debate.
-- 261049 Alley vacation downtown — Gives up a small public alley near 8th/9th & Cherry/Locust. Debate.
-- 261041 MCI engineering design $7.89M — More airport design money; total $13.89M. Debate.
-- 261040 Airport facilities design $2M — Third amendment; total $4M. Debate.
-- 261038 Data center rezoning, NW 112th — Lets an existing data center stay, 22.5 acres. No committee recommendation. Debate.
-- 261036 KCI plan change (resolution) — Land-use map change for that same data-center area. Debate.
-- 261035 Vine & 21st housing rezoning — Small lot by Vine rezoned for homes. Debate.
-- 261050 Ward Parkway hotel rezoning — 401 Ward Parkway hotel zoning fix. Debate.
-- 261034 Midtown/Plaza plan (resolution) — Map change matching the Ward Parkway hotel. Debate.
-- 261037 E. 25th St rezoning — 3.2 acres near Holmes/Gillham to residential. Debate.
-- 261039 Airport fuel contract — 100 low-lead fuel at KC Airport, over $1M. Debate.
-- 261033 Convention Center Coca-Cola deal — Beverage sponsorship $57k/yr + signing bonus. Consent.
-- 261047 Convention Center restrooms $2.24M — Restroom upgrades construction. Debate.
-- 261024 GO Bonds $48.8M + City Hall energy — Borrowed project money; $25.1M Schneider energy upgrades at City Hall. Debate.
-- 261025 Engineering on-call renewal — McClure Engineering, over $400k threshold. Debate.
-- 260996 Digital accessibility (resolution) — Citywide ADA digital-access plan + report to council.
-- 260984 Traffic regulations — Routine Chapter 70 traffic rule updates. Debate.
+Source: Howard's uploaded Clerk final docket PDF (Agenda__90.pdf), 46 items, Thu Dec. 17, 2026 2:00 PM Council Chambers, Zoom https://us02web.zoom.us/s/89195928794. Correction note: prior 28-item list superseded; 260996 removed, 19 added incl. 261023 surplus property. Titles verified from PDF.
 
-Correction: earlier versions of this file carried mismatched titles for several file numbers; this list supersedes them.
+| File | Short name | Layman's synopsis |
+|---|---|---|
+| 261063 | Honoring Manny Martinez | Special action honoring Manuel 'Manny' John Martinez, Sr. |
+| 261064 | KC2026 / Pam Kramer | Recognizes Pam Kramer and KC2026 team for World Cup hosting work. |
+| 261066 | Honoring Tammy Henderson | Retirement honor, North Kansas City Schools. |
+| 261023 | Surplus city property sale | Directs selling surplus city real property by value/blight priority; park sales need public vote. Finance: without recommendation, Debate. |
+| 261032 | Blue Envelope | Voluntary program for drivers with disabilities at traffic stops. Debate. |
+| 261034 | Midtown/Plaza plan, Ward Parkway hotel | Land-use map change for existing hotel. Debate. |
+| 261036 | KCI area plan, data center | Map change NW 112th/Ambassador to manufacturing/logistics. Debate, no recommendation. |
+| 261033 | Convention Center Coca-Cola | Beverage sponsorship $57k/yr + $25k signing bonus. Consent. |
+| 261046 | Aixois Bistro settlement $452k | Settles business-loss claim. Consent. |
+| 261044 | Columbus Park plat | 18 lots, 7 tracts near E. 5th/Harrison. Consent. |
+| 261024 | GO Bonds 2027A $48.8M | Bond project fund incl City Hall energy work. Debate. |
+| 261042 | Jail healthcare | Corrections healthcare contract over $400k. Debate. |
+| 261047 | Convention Center restrooms $2.24M | Restroom upgrades construction. Debate. |
+| 261048 | Utility/golf vehicles | Extends vehicle contracts past $1M. Debate. |
+| 261054 | Downtown Sports Districts MODESA | Stadium districts plan, blight findings, Project A-1. Debate. |
+| 261060 | Health trust advisor IMA | Broker/advisor to Healthcare System Trust through 2032. Debate. |
+| 261035 | Vine & 21st housing rezoning | 0.3 acres rezoned for homes. Debate. |
+| 261037 | E. 25th St rezoning | 3.2 acres to residential. Debate. |
+| 261038 | Data center rezoning NW 112th | Lets existing data center stay. Debate, no recommendation. |
+| 261043 | 2024 building codes | Adopts 2024 international codes with KC amendments. Debate. |
+| 261049 | Downtown alley vacation | Vacates small alley 8th/9th Cherry/Locust. Debate. |
+| 261050 | Ward Parkway hotel rezoning | 401 Ward Parkway R-0.3 to B3-5. Debate. |
+| 261051 | Sports field + home NE 108th | 115-acre plan, sports field and home. Debate. |
+| 261057 | Reentry services $600k | Crime Commission reentry, total $2.4M. Debate. |
+| 260984 | Traffic regulations | Chapter 70 traffic updates. Debate. |
+| 261025 | McClure engineering on-call | Renewal over $400k. Debate. |
+| 261039 | Airport fuel | 100 low-lead fuel contract over $1M. Debate. |
+| 261040 | Airport facilities design $2M | Burns & McDonnell, total $4M. Debate. |
+| 261041 | MCI engineering $7.89M | Airport design amendment, total $13.89M. Debate. |
+| 261045 | Water chlorine instruments $591k | Drinking-water disinfection equipment service. Debate. |
+| 261055 | Downtown East MODESA | State incentive development area downtown east. Debate. |
+| 261067 | Eleventh Street Corridor TIF ends | 23-year TIF period expired; plan terminated. |
+| 261068 | Downtown Library TIF ends | TIF plan terminated. |
+| 261069 | Santa Fe TIF ends | 23-year periods expired. |
+| 261070 | Grand Boulevard TIF ends | Areas K-1/L-1 expired, surplus declared. |
+| 261075 | Q2 budget adjustments | FY2026-27 second-quarter budget analysis moves. |
+| 261077 | Web accessibility $300k | Money for web content accessibility. |
+| 261065 | Maternal/child health grant $413k | DHSS grant, Nurse-Family Partnership. |
+| 261072 | Violence prevention evaluation | Justice System Partners amendment $50,784. |
+| 261073 | Columbus Park Toolkit | Recognizes toolkit as development guide. |
+| 261078 | 300 E. 39th education/sports | K-12 use + sports field, 4.5 acres. |
+| 261071 | Walkability Plan | Adopts pedestrian corridor framework, annual reporting. |
+| 261074 | Water bill printing $3.6M | Doxim Utilitec extension, total $10.03M. |
+| 261076 | GO Bond project adjustments | Completions/closures and contingency moves. |
+| 261062 | Judicial nominating notice | Christopher Korth reappointed 2027-2030. |
+| 261079 | Auditor investigative report | Public Works contracts / campaign contributions report notice. |
