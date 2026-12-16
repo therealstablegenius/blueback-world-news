@@ -45,3 +45,12 @@ change. 29 items: 24 ordinances, 5 resolutions.
 
 Note: the stadium MODESA district reported for a Thursday vote does not
 appear in this scheduled list as checked — verify on final agenda.
+
+## Correction / update 2026-12-16 1:11 PM check
+Final agenda still not viewable on Clerk calendar; legislation search
+returns 28 items. MODESA stadium items ARE on the list: 261054 Downtown
+Sports District Development Area/Plan (CPKC + planned Royals, incl.
+26th & Gillham) and 261055 Downtown East MODESA — both debate. Added:
+261045 Visit KC $3M. Honors 261061/261062 no longer in search results.
+Earlier titles for 261054/261055 in this file were wrong; this note
+supersedes them.
