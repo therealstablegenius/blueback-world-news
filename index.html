@@ -29,7 +29,7 @@ footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
 table{width:100%;border-collapse:collapse;font:14px Arial}td,th{padding:9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 </style></head><body>
 <header>
-<div class="util"><span id="date"></span><a href="#pickup">Pickup Locations</a><a href="#subscribe">Subscribe</a><a href="#advertise">Advertise</a><a href="https://bluebackradio.com">▶ Blueback Radio</a></div>
+<div class="util"><span id="date"></span><a href="#pickup">Pickup Locations</a><a href="#subscribe">Subscribe</a><a href="#advertise">Advertise</a><a href="#editorial-submit">Submit Editorial</a><a href="https://bluebackradio.com">▶ Blueback Radio</a></div>
 <div class="kicker">A Howard Rice Media Publication</div>
 <h1><span class="b">Blueback</span> World News</h1>
 <p class="mission">From Kansas City's Urban Core to the world — local, regional, national.</p>
@@ -82,6 +82,21 @@ table{width:100%;border-collapse:collapse;font:14px Arial}td,th{padding:9px;bord
 <tr><td>Stadium MODESA zone</td><td>26th & Gillham</td><td>Committee 4–1; not on Dec. 17 scheduled list — verify.</td></tr>
 <tr><td>Data centers</td><td>Citywide</td><td>New zoning rules before council Dec. 17.</td></tr></table></section>
 
+
+<section class="card" id="editorial-submit" style="border-color:var(--accent)">
+<div class="tag">Editorial · Opinion</div><h2>Submit an editorial</h2>
+<p>Neighborhood voices, signed and fact-grounded. <b>300–600 words.</b> Argue policies, not people. We edit for length and clarity, verify facts, and confirm with you before print. Anonymous pieces do not run.</p>
+<form id="edForm">
+<label>Your name<input required id="edName" autocomplete="name" placeholder="Full name as it should print"></label>
+<label>Email<input required type="email" id="edEmail" autocomplete="email" placeholder="you@example.com"></label>
+<label>Neighborhood / affiliation<input id="edHood" placeholder="e.g. Vine Street, teacher, small-business owner"></label>
+<label>Headline<input required id="edTitle" placeholder="Your headline"></label>
+<label>Editorial<textarea required rows="10" id="edBody" placeholder="Write it here, or paste it in."></textarea></label>
+<p class="src"><span id="edCount">0</span> words · 300–600 preferred</p>
+<label style="display:block;margin:10px 0"><input type="checkbox" required id="edAgree" style="width:auto"> This is my own writing, signed in my name, and Blueback may edit for length/clarity and contact me to verify.</label>
+<button class="btn" type="submit">Submit editorial</button>
+<button class="btn ghost" type="button" id="edMail">Submit by email instead</button>
+<p class="src" id="edMsg"></p></form></section>
 <section class="grid">
 <form class="card" id="letters"><div class="tag">Opinion</div><h3>Letter to the editor</h3>
 <label>Name<input required id="ltName"></label><label>Neighborhood<input id="ltHood"></label>
@@ -150,5 +165,8 @@ function quiz(){if(qi>=QUIZ.length){quizQ.textContent='Score: '+score+' / '+QUIZ
  quizQ.textContent=QUIZ[qi][0];quizOpts.innerHTML=QUIZ[qi][1].map((o,i)=>`<button class="btn ghost" style="margin:4px" onclick="answer(${i})">${o}</button>`).join('')}
 function answer(i){quizMsg.textContent=i==QUIZ[qi][2]?'Correct.':'Not quite — answer: '+QUIZ[qi][1][QUIZ[qi][2]];if(i==QUIZ[qi][2])score++;qi++;setTimeout(quiz,900)}
 quiz();
+edBody.oninput=()=>{edCount.textContent=edBody.value.trim()?edBody.value.trim().split(/\s+/).length:0};
+edForm.onsubmit=e=>{e.preventDefault();save('bwn-editorials',{name:edName.value,email:edEmail.value,hood:edHood.value,title:edTitle.value,body:edBody.value},'Editorial received on this device — submission inbox connects at launch; we confirm before print.',edMsg);edForm.reset();edCount.textContent=0};
+edMail.onclick=()=>{const sub=encodeURIComponent('Editorial: '+(edTitle.value||'Untitled'));const body=encodeURIComponent(edBody.value+'\n\n— '+edName.value+'\n'+edHood.value+'\n'+edEmail.value);location.href='mailto:?subject='+sub+'&body='+body};
 render();
 </script></body></html>
