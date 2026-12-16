@@ -1,95 +1,102 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Blueback World News — Kansas City</title>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blueback World News — Local, Regional, National</title>
+<meta name="description" content="From Kansas City's Urban Core to the world — local, regional, national. A Howard Rice Media publication.">
 <style>
 :root{--bg:#0a101d;--panel:#101b2e;--line:#283754;--text:#f3f7ff;--muted:#bac9e1;--accent:#83baff}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:ui-sans-system,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-a{color:inherit;text-decoration:none}.wrap{max-width:1120px;margin:0 auto;padding:0 16px 48px}
-.utility{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;padding:12px 2px;border-bottom:1px solid var(--line);color:var(--muted);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
-.utility b{color:var(--accent)}.utility nav{display:flex;flex-wrap:wrap;gap:8px 16px}
-.mast{text-align:center;padding:30px 6px 8px}.kicker{color:var(--accent);font-size:11px;letter-spacing:.34em;text-transform:uppercase;margin-bottom:12px}
-h1{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:clamp(38px,8.5vw,86px);line-height:.98}h1 .blue{color:var(--accent)}
-.mission{margin:14px auto 0;max-width:660px;color:var(--muted);font-family:Georgia,serif;font-style:italic;font-size:clamp(15px,2.6vw,20px);line-height:1.45}
-.sections{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:14px 0;background:rgba(10,16,29,.94);border-bottom:1px solid var(--line)}
-.sections a{border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;background:var(--panel)}
-.sections a.live{border-color:var(--accent);color:var(--accent)}
-.grid{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-top:18px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
-.tag{color:var(--accent);font-size:11px;letter-spacing:.22em;text-transform:uppercase;margin-bottom:10px}
-.lead h2{margin:0 0 10px;font-family:Georgia,serif;font-size:clamp(27px,4.6vw,44px);line-height:1.12}
-.lead p,.card p{color:var(--muted);line-height:1.6;margin:0 0 10px;font-size:15px}
-.photo{height:220px;border-radius:10px;margin:14px 0;background:linear-gradient(135deg,#16263f,#0d1626 55%,#1d3a5f);display:flex;align-items:center;justify-content:center;color:var(--accent);font-size:12px;letter-spacing:.18em;text-transform:uppercase;text-align:center;padding:12px}
-.src{font-size:12px;color:var(--accent)}.rail{display:grid;gap:16px;align-content:start}
-.rail h3,.block h3{margin:0 0 8px;font-size:18px;line-height:1.3}.listen{border-color:var(--accent)}
-.play{display:inline-block;margin-top:6px;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:8px 16px;font-size:13px}
-h2.sec{font-family:Georgia,serif;font-size:26px;margin:30px 0 4px;border-bottom:2px solid var(--accent);padding-bottom:6px}
-.blocks{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
-.ad{border-style:dashed;text-align:center}.disclosure{margin-top:26px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;line-height:1.6;text-align:center}
-.sample{display:inline-block;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:3px 10px;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
-@media(max-width:760px){.grid,.blocks{grid-template-columns:1fr}}
-</style></head><body><div class="wrap">
-<div class="utility"><span><b>Weekly</b> · Kansas City, Missouri · Free · <span class="sample">Issue 0 Sample</span></span>
-<nav><a href="#advertise">Advertise</a><a href="#pickup">Pickup Locations</a><a href="#local">Archives</a><a href="#newsletter">Subscribe</a><a href="#contact">Contact</a></nav></div>
-<header class="mast"><div class="kicker">A Howard Rice Media Publication</div>
-<h1><span class="blue">Blueback</span> World News</h1>
-<p class="mission">From Kansas City's Urban Core to the world — local, regional, national.</p></header>
-<nav class="sections"><a href="#local">Local</a><a href="#regional">Regional</a><a href="#national">National</a><a href="#opinion">Opinion</a><a href="#community">Community</a><a href="#sports">Sports</a><a href="#obituaries">Obituaries</a><a class="live" href="#listen">Listen / Watch</a></nav>
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Georgia,serif}
+a{color:var(--accent)}header,main,footer{max-width:1080px;margin:auto;padding:16px}
+.util{display:flex;gap:16px;flex-wrap:wrap;font:13px Arial;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:10px}
+.kicker{text-align:center;letter-spacing:.25em;text-transform:uppercase;font:12px Arial;color:var(--muted);margin-top:18px}
+h1{text-align:center;font-size:clamp(38px,8vw,72px);margin:6px 0}h1 .b{color:var(--accent)}
+.mission{text-align:center;color:var(--muted);font-style:italic}
+nav{position:sticky;top:0;background:var(--bg);display:flex;gap:6px;flex-wrap:wrap;justify-content:center;padding:12px 0;border-block:1px solid var(--line);z-index:5}
+nav button{background:none;border:1px solid transparent;color:var(--text);font:700 14px Arial;padding:9px 13px;border-radius:999px;cursor:pointer;min-height:44px}
+nav button.on,nav button:hover{border-color:var(--accent);color:var(--accent)}
+.grid{display:grid;grid-template-columns:2fr 1fr;gap:22px}@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin:0 0 16px}
+.tag{font:700 11px Arial;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+h2{font-size:clamp(26px,4vw,40px);line-height:1.08}h3{margin:.35em 0}
+p{line-height:1.55}.src{font:12px Arial;color:var(--muted)}
+input,select,textarea{width:100%;padding:13px;border-radius:10px;border:1px solid var(--line);background:#0d1626;color:var(--text);font:16px Arial;margin:6px 0 12px}
+.btn{display:inline-block;background:var(--accent);color:#06101f;border:0;border-radius:999px;padding:13px 20px;font:700 15px Arial;cursor:pointer;min-height:48px;text-decoration:none}
+.btn.ghost{background:none;color:var(--accent);border:1px solid var(--accent)}
+label{font:700 13px Arial}.hide{display:none}
+dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:16px;max-width:720px;width:92vw;padding:24px}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+.links a{display:block;padding:10px 0;border-bottom:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font:14px Arial}td,th{padding:9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+</style></head><body>
+<header>
+<div class="util"><span id="date"></span><a href="#pickup">Pickup Locations</a><a href="#subscribe">Subscribe</a><a href="#advertise">Advertise</a><a href="https://bluebackradio.com">▶ Blueback Radio</a></div>
+<div class="kicker">A Howard Rice Media Publication</div>
+<h1><span class="b">Blueback</span> World News</h1>
+<p class="mission">From Kansas City's Urban Core to the world — local, regional, national.</p>
+<input id="q" type="search" placeholder="Search stories…" aria-label="Search stories">
+<nav id="nav"></nav>
+</header>
+<main>
+<section class="grid"><div id="stories"></div>
+<aside>
+<div class="card"><div class="tag">Listen / Watch</div><h3>Blueback Radio</h3><p>Weekly segment previewing each issue.</p><a class="btn" href="https://bluebackradio.com">▶ Listen live</a></div>
+<div class="card"><div class="tag">E-Edition</div><h3>Issue 0 — Sample</h3><p>16-page tabloid, page by page.</p><a class="btn ghost" href="issue-0-print.html">Open e-edition</a></div>
+<div class="card"><div class="tag">Newsletter</div><h3>Thursday morning</h3><form id="news"><label>Email<input required type="email" id="newsEmail" placeholder="you@example.com"></label><button class="btn">Sign up</button><p class="src" id="newsMsg"></p></form></div>
+<div class="card links"><div class="tag">Howard Rice Media Network</div>
+<a href="https://bluebackradio.com">Blueback Radio →</a>
+<a href="https://therealhowardrice.cricket">Developer portfolio →</a>
+<a href="https://eliworkstation.com">ELI V53 Workstation →</a>
+<a href="https://howardricefor3rd.com">Howard Rice for 3rd District →</a>
+<a href="https://nucleus.afroledger.org">AFROLEDGER Nucleus (rehearsal) →</a>
+<a href="https://kc-fireworks-guide.pages.dev">KC Fireworks Guide →</a></div>
+</aside></section>
 
-<div class="grid">
-<article class="card lead"><div class="tag">Top Story · Local</div>
-<h2>The city faces a $140.8 million hole. The plan: sell city property.</h2>
-<div class="photo">Lead photo — City Hall / Urban Core</div>
-<p>Kansas City is staring at a projected $140.8 million deficit next fiscal year, and the mayor's answer includes selling high-profile buildings, vacant structures, and other city-owned real estate. The shortfall could grow by $30 million more the year after — even as the city chases 2031 World Cup matches.</p>
-<p>For the Urban Core the question is plain: public land and buildings sold once don't pay a recurring bill, and what gets sold, to whom, and for what decides whether this closes a gap or gives away the neighborhood's leverage. We follow the property list, the prices, and the promises.</p>
-<a class="src" href="https://wearekansascity.org/news/2026/12/16/kansas-city-deficit-world-cup-bids">Source: KC Star reporting via We Are Kansas City →</a></article>
-<aside class="rail">
-<div class="card listen" id="listen"><div class="tag">Blueback Radio</div><h3>This week's paper, on air</h3>
-<p>Hear the Blueback World News segment previewing this issue, and watch the video edition.</p><a class="play" href="https://bluebackradio.com">▶ Listen on Blueback Radio</a></div>
-<div class="card" id="opinion"><div class="tag">The Blueback Position</div><h3>Our editorial, signed</h3>
-<p>Where this paper stands, in the publisher's own name, every week. Policies, not personalities.</p></div>
-<div class="card"><div class="tag">Also Inside</div><h3>Stadium tax zone: council votes Thursday</h3>
-<p>A committee advanced the Crown Center tax-break district 4-1. The lone no vote came over Kansas City Public Schools. Full council decides Thursday.</p>
-<a class="src" href="http://kansascityrecord.com/news/kcmo-modesa-2-incentive-zones-stadiums-18th-vine-power-light">Source: FOX4 via KC Record →</a></div>
-</aside></div>
+<section class="card" id="civic"><div class="tag">Civic Record</div><h2>Tomorrow at City Hall — Thu Dec. 17, 2:00 PM</h2>
+<p>Scheduled list from the City Clerk; final docket pending. We go live when the docket releases.</p>
+<table><tr><th>File</th><th>Item</th><th>Synopsis</th></tr>
+<tr><td>261032</td><td>Data centers</td><td>New zoning use, special-use permits, water/energy webpage. Debate.</td></tr>
+<tr><td>261046</td><td>18th & Vine garage</td><td>$15M construction contract. Debate.</td></tr>
+<tr><td>261041</td><td>KCATA transit</td><td>Up to $38M funding. Debate.</td></tr>
+<tr><td>261025</td><td>KCPD overtime</td><td>$2.5M General Fund. Debate.</td></tr>
+<tr><td>261024</td><td>GO Bonds 2027A</td><td>$48.8M fund; City Hall energy upgrades.</td></tr>
+<tr><td>261057</td><td>Housing partnership</td><td>$1.2M MARC pilot. Debate.</td></tr>
+<tr><td>+23</td><td>Consent + honors</td><td>Contracts, plats, Chiefs/Current Days. Full list in repo.</td></tr></table></section>
 
-<h2 class="sec" id="local">Local</h2><div class="blocks">
-<div class="card block"><div class="tag">City Hall</div><h3>Front Street jail opening pushed to May 2027</h3><p>19 corrections officers on staff, about 44 needed to open part of it — while a $1.88 million medical contract moves to the full council.</p><a class="src" href="https://wearekansascity.org/news/2026/12/16/front-street-jail-opening-may-2027">Source →</a></div>
-<div class="card block"><div class="tag">Public Safety</div><h3>Blue Envelope: safer traffic stops</h3><p>The council is moving a program to help drivers with disabilities communicate with KCPD during stops. What it is, how to get one.</p><a class="src" href="https://missourirecord.org/kansascity/meetings/2026-12-15-finance-governance-and-public-safety-committee-december-15-2026-7a414e51-01ff-4e73-acd5-5c64a54a4d81">Source: committee agenda →</a></div>
-<div class="card block"><div class="tag">City Hall</div><h3>New police chief named</h3><p>Deputy Chief Doug Niemeier chosen to lead KCPD after a nationwide search. What changes on the East Side — and what doesn't.</p></div>
-</div>
+<section class="card" id="pickup"><div class="tag">Pickup</div><h2>Free every Thursday</h2>
+<p>15–30 spots along Prospect, Troost, and 3rd District corridors — barbershops, salons, churches, corner stores, libraries. Partner list publishes with Issue 0.</p></section>
 
-<h2 class="sec" id="regional">Regional</h2><div class="blocks">
-<div class="card block"><div class="tag">Missouri · Kansas</div><h3>Cyberattack knocks out unemployment checks</h3><p>Missouri declared an emergency; Kansas' system has been down since Dec. 8. If your check is stuck, here's the phone route back in.</p><a class="src" href="https://www.cjonline.com/story/news/politics/government/2026/12/16/kansas-unemployment-benefits-delayed-by-ai-powered-cyberattack/93253050007/">Source: Capital-Journal →</a></div>
-<div class="card block"><div class="tag">Missouri</div><h3>State approves first Royals stadium incentives</h3><p>Downtown ballpark money clears its first state hurdle, one no vote. The local tax-zone vote is Thursday — see our lead package.</p></div>
-<div class="card block"><div class="tag">Service Box</div><h3>Cold-weather shelter: where to go</h3><p>City shelter activation, warming sites, and the number to call for a neighbor outside tonight.</p><a class="src" href="https://www.kcmo.gov/i-want-to/advanced-components/city-news/-s-08">Source: kcmo.gov →</a></div>
-</div>
+<section class="grid">
+<form class="card" id="subscribe"><div class="tag">Subscribe</div><h3>Paid mail + e-edition</h3>
+<p>Pickup stays free. Paid subscriptions pay contributors and build the bona fide subscriber list Missouri law requires.</p>
+<label>Name<input required id="subName"></label><label>Email<input required type="email" id="subEmail"></label>
+<label>Plan<select id="subPlan"><option>E-edition</option><option>Mail delivery</option><option>Mail + e-edition</option></select></label>
+<button class="btn">Request subscription</button><p class="src" id="subMsg"></p></form>
 
-<h2 class="sec" id="national">National — the KC angle</h2><div class="blocks">
-<div class="card block"><div class="tag">National</div><h3>$10 million-plus to Harvesters</h3><p>MacKenzie Scott's giving lands here: Harvesters and the Kansas Food Bank split major gifts as food lines grow.</p></div>
-<div class="card block"><div class="tag">National</div><h3>College sports bill passes the House</h3><p>Limits on international athletes and coach buyouts. What it means for KC kids signing letters.</p></div>
-<div class="card block" id="sports"><div class="tag">Sports</div><h3>Chiefs fall 30-20; Kelce owns it</h3><p>"That's me calling myself out." Fourteen penalties in Cincinnati, Patriots at Arrowhead Monday night.</p><a class="src" href="https://www.sportskeeda.com/nfl/news-that-s-calling-out-travis-kelce-admits-chiefs-lost-late-game-edge-bengals-collapse">Source →</a></div>
-</div>
-
-<h2 class="sec" id="community">Community</h2><div class="blocks">
-<div class="card block"><div class="tag">Calendar</div><h3>This week in the neighborhood</h3><p>Meetings, church suppers, school nights, cleanups. Send yours in — free to list.</p></div>
-<div class="card block"><div class="tag">Business Spotlight</div><h3>Your shop, our front porch</h3><p>One local business every week, told straight. Nominations open.</p></div>
-<div class="card block" id="obituaries"><div class="tag">Obituaries</div><h3>Remembering our own</h3><p>Obituaries and memorials, handled with care.</p></div>
-<div class="card block" id="pickup"><div class="tag">Pickup</div><h3>Free at 15–30 spots</h3><p>Barbershops, salons, churches, corner stores, libraries — Prospect, Troost, 3rd District corridors. Map in the paper.</p></div>
-<div class="card block ad" id="advertise"><div class="tag">Advertise</div><h3>Your business here</h3><p>Print + web + radio bundles. This space sells the paper that gives itself away.</p></div>
-<div class="card block" id="newsletter"><div class="tag">Newsletter</div><h3>The week, in your inbox</h3><p>Thursday morning, same day the paper hits the street. Free.</p><span class="play">Sign up</span></div>
-</div>
-
-<p class="disclosure" id="contact">Publisher disclosure: Blueback World News is published by Howard Rice, a candidate for
-3rd District In-District and a City of Kansas City employee. · bluebackworldnews.com<br>
-Issue 0 sample wireframe — stories curated from today's reporting with sources linked; not a published edition.</p>
-<div class="card" style="margin-top:16px"><div class="tag">Howard Rice Media Network</div>
-<h3>Live links</h3><p>
-<a class="src" href="https://bluebackradio.com">Blueback Radio — listen live →</a><br>
-<a class="src" href="https://therealhowardrice.cricket">Howard Rice — developer portfolio →</a><br>
-<a class="src" href="https://eliworkstation.com">ELI V53 Workstation — music production →</a><br>
-<a class="src" href="https://howardricefor3rd.com">Howard Rice for 3rd District →</a><br>
-<a class="src" href="https://nucleus.afroledger.org">AFROLEDGER Nucleus (test rehearsal) →</a><br>
-<a class="src" href="https://kc-fireworks-guide.pages.dev">KC Fireworks Guide →</a>
-</p></div>
-</div></body></html>
+<form class="card" id="advertise"><div class="tag">Advertise</div><h3>Print + web + radio</h3>
+<label>Business<input required id="adBiz"></label><label>Email<input required type="email" id="adEmail"></label>
+<label>Interested in<select id="adKind"><option>Display ad</option><option>Section sponsorship</option><option>Classified</option><option>Directory enhancement</option><option>Obituary</option></select></label>
+<button class="btn">Request rate card</button><p class="src" id="adMsg"></p></form>
+</section>
+</main>
+<footer><p><b>Publisher disclosure:</b> Blueback World News is published by Howard Rice, a candidate for 3rd District In-District and a City of Kansas City employee.</p>
+<p>Policies, not personalities. Education, not agitation. Solutions, not sensationalism. · Issue 0 sample — curated stories, sources credited.</p></footer>
+<dialog id="reader"><div class="tag" id="rTag"></div><h2 id="rHead"></h2><p id="rBody"></p><p class="src" id="rSrc"></p><button class="btn" onclick="reader.close()">Close</button></dialog>
+<script>
+const STORIES=[["Local", "86 city properties on a possible sell list \u2014 including the Jazz Museum building", "Kansas City faces a $140.8M deficit in FY2027\u201328, $171.6M the year after. The inventory names the American Jazz Museum at 18th & Vine, Health Department at 24th & Troost, Linwood/Sun Fresh at 31st & Prospect, American Royal halls, and dozens of vacant East Side lots. Listing is not selling: each sale needs council approval, big discussion mid-January. Tiers: $35k+ assessed first, cheaper lots bundled for blight, rest to Land Bank.", "Kansas City Star, Dec. 10\u201316"], ["Local", "New chief Doug Niemeier sworn in Dec. 21", "31 years KCPD, five as deputy chief. Highest homicide clearance in department history; non-fatal shootings down 49%, robberies down 40%. Succeeds Stacey Graves. Kansas City still does not control its own police department \u2014 new chief, same structure.", "KCPD, KCTV5, FOX4, Dec. 15\u201316"], ["Local", "18th & Vine: CID petition and $400M Revive the Vine", "Council authorized a new CID petition Dec. 3; the 2024 one never formed. Jazz Museum $3.5M redevelopment starts while its building sits on a sell list. Negro Leagues campus and Pennant hotel rising.", "Council record; kcmo.gov"], ["Local", "Front Street jail opening pushed to May 2027", "19 corrections officers, about 44 needed. Pay up $19.27 to $25.40/hr. $1.88M medical contract to full council.", "KC Star, Dec. 16"], ["Local", "Land Bank: $493k for 38 abandoned houses", "17 to demolish, 19 to stabilize and sell. The other side of the sell list.", "OpenMissouri, Dec. 8"], ["Regional", "Cyberattack knocks out unemployment checks in both states", "Missouri emergency declared Dec. 15; Kansas system down since Dec. 8; 17+ states hit. Phone route is the bridge \u2014 document every call.", "FOX4; Capital-Journal, Dec. 15\u201316"], ["Regional", "Missouri grocery tax elimination: governor's top priority", "1.225% state tax, about $240M/yr for conservation and local government. Session convenes Jan. 6.", "Heartland News, Dec. 16"], ["Regional", "Legislature convenes Jan. 6 without supermajorities", "Republicans keep majorities, lose two-thirds in both chambers.", "Certified returns, Dec. 4"], ["National", "Jobs fell. Prices didn't.", "Payrolls down 6,000 in November vs +90,000 expected. Inflation 3.7%. Fed at 4.00\u20134.25%, mortgage 7.23%. Home sales at a 16-year low.", "BLS, Fed, Freddie Mac"], ["National", "MacKenzie Scott gives $10M+ to Harvesters", "Part of $1B Feeding America gift, landing in KC food lines.", "KSHB, Dec. 16"], ["Music", "This week: Blue Room, Vine Street, Mutual Musicians", "Wed Marcus Lewis jam Vine Street Brewing. Thu Eboni Fondren Gin, Jingle & Jazz; Platinum Express Knuckleheads. Fri Indigo Hour Chlo\u00e8 McFadden Blue Room; Marcus Lewis Big Band The Ship. Weekend Mutual Musicians late-night jams.", "Jazz DateBook, Dec. 16"], ["Theater", "On stage this week", "KC Rep A Christmas Carol to Dec. 24. Unicorn Anti-Hero: Revenge of the Swifties to Dec. 27. KC Melting Pot Livin' Fat to Dec. 19. KC Ballet Nutcracker to Dec. 24.", "KC Live Arts; Unicorn"], ["Jobs", "Who's hiring on the corridor", "Metro unemployment 3.5%. KC Technology Job Fair Fri Dec. 18. Wyandotte Workforce Center Tuesday hiring events. City hiring corrections officers at $25.40/hr.", "BLS; Workforce Partnership"], ["Civic", "Tomorrow at City Hall: Thu Dec. 17, 2 PM", "29 scheduled items. Debate: data-center zoning, 18th & Vine garage $15M, KCATA $38M, KCPD overtime $2.5M, GO bonds $48.8M. Final docket pending from the Clerk.", "City Clerk, Dec. 16"]];
+const sections=["All","Local","Regional","National","Music","Theater","Jobs","Civic"];
+let cur="All";
+date.textContent=new Date().toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+nav.innerHTML=sections.map(s=>`<button data-s="${s}" class="${s==cur?'on':''}">${s}</button>`).join('');
+nav.onclick=e=>{if(e.target.dataset.s){cur=e.target.dataset.s;[...nav.children].forEach(b=>b.classList.toggle('on',b.dataset.s==cur));render()}};
+q.oninput=render;
+function render(){const t=q.value.toLowerCase();
+ const list=STORIES.map((s,i)=>({...s,i})).filter(s=>(cur=="All"||s[0]==cur)&&JSON.stringify(s).toLowerCase().includes(t));
+ stories.innerHTML=list.length?list.map((s,n)=>`<article class="card"><div class="tag">${s[0]}</div>${n==0&&cur=="All"&&!t?`<h2>${s[1]}</h2>`:`<h3>${s[1]}</h3>`}<p>${s[2].slice(0,180)}…</p><p class="src">${s[3]}</p><button class="btn ghost" onclick="openStory(${s.i})">Read</button></article>`).join('')
+ :'<div class="card"><h3>No stories match.</h3></div>';}
+function openStory(i){const s=STORIES[i];rTag.textContent=s[0];rHead.textContent=s[1];rBody.textContent=s[2];rSrc.textContent='Source: '+s[3];reader.showModal()}
+function save(k,v,msg,el){const a=JSON.parse(localStorage.getItem(k)||'[]');a.push({...v,at:new Date().toISOString()});localStorage.setItem(k,JSON.stringify(a));el.textContent=msg}
+news.onsubmit=e=>{e.preventDefault();save('bwn-newsletter',{email:newsEmail.value},'Saved on this device — list syncs at launch.',newsMsg);news.reset()};
+subscribe.onsubmit=e=>{e.preventDefault();save('bwn-subs',{name:subName.value,email:subEmail.value,plan:subPlan.value},'Request saved — we confirm price and term before any charge.',subMsg);subscribe.reset()};
+advertise.onsubmit=e=>{e.preventDefault();save('bwn-ads',{biz:adBiz.value,email:adEmail.value,kind:adKind.value},'Request saved — rate card follows at launch.',adMsg);advertise.reset()};
+render();
+</script></body></html>
