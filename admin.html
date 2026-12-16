@@ -27,6 +27,29 @@ table{width:100%;border-collapse:collapse;font:14px Arial;margin:auto}td,th{padd
 <p><a href="index.html">Front page</a> · <a href="committees.html">Committees</a> · <a href="high-school.html">High School (Aila Abernathy)</a> · <a href="college.html">College (Asia Abernathy)</a> · <a href="blueback-tv.html">Blueback TV</a></p>
 <p class="src">Public: blueback-world-news.pages.dev is live. bluebackworldnews.com still behind Cloudflare Access gate — do not call the .com live until it returns 200 publicly. Watch is set.</p></section>
 
+<section class="card" style="border-color:var(--accent)"><div class="tag">Manual Story Input — Howard's Desk</div><h2>Write a story, see it on the front page</h2>
+<p class="src">Saves to <b>this device</b> and appears immediately in its section on the front page on this device, labeled Manual entry. Export the record to publish it for everybody.</p>
+<select id="mSec"><option>Local</option><option>Regional</option><option>National</option><option>World</option><option>Music</option><option>Theater</option><option>Sports</option><option>Civic</option><option>Housing</option><option>Youth</option><option>Jobs</option><option>Opinion</option></select>
+<input id="mHead" placeholder="Headline"><textarea id="mBody" rows="7" placeholder="Story body — your words"></textarea>
+<input id="mSource" placeholder="Source name"><input id="mUrl" placeholder="Original URL (optional)"><input id="mPhoto" placeholder="Photo URL (optional, real photo)">
+<button class="btn" onclick="addManual()">Publish to Front Page (this device)</button>
+<button class="btn ghost" onclick="download('manual-stories.json',JSON.stringify(manual,null,2))">Export Manual Stories JSON</button>
+<button class="btn ghost" onclick="download('manual-story-records.js',manual.map(r=>'['+r.slice(0,6).map(x=>JSON.stringify(x)).join(',')+'],').join('\n'))">Export Publish-Ready Records</button>
+<a class="btn ghost" href="index.html">View Front Page</a><div id="manualList"></div></section>
+
+<section class="card" style="border-color:var(--accent)"><div class="tag">TV Queue — Manual Fill</div><h2>Add a video to Blueback TV</h2>
+<p class="src">Paste a video URL and title. It appends to the TV guide on <b>this device</b> immediately. Export to publish for everybody.</p>
+<input id="tTitle" placeholder="Video title"><input id="tDesc" placeholder="Description (optional)"><input id="tUrl" placeholder="Video URL — MP4, HLS .m3u8, YouTube, Granicus">
+<button class="btn" onclick="addTv()">Add to TV Queue (this device)</button>
+<button class="btn ghost" onclick="download('tv-queue-additions.json',JSON.stringify(tvq,null,2))">Export TV Queue JSON</button>
+<a class="btn ghost" href="blueback-tv.html">Open Blueback TV</a><div id="tvqList"></div></section>
+
+<section class="card" style="border-color:var(--accent)"><div class="tag">Sections Up / Down</div><h2>Take a section down, bring it back</h2>
+<p class="src">Down sections hide from the top bar and front page on <b>this device</b>. Export the config to make it permanent for everybody.</p>
+<div id="secToggles"></div>
+<button class="btn ghost" onclick="download('section-toggles.json',JSON.stringify(toggles,null,2))">Export Section Config</button>
+<button class="btn ghost" onclick="toggles={};save('bwn-section-toggles',toggles);renderToggles()">All Sections Up</button></section>
+
 <section class="card"><div class="tag">Story Queue Manager</div><h2>Local · Regional · National · World</h2>
 <p class="src">National/World require a Kansas City angle. Queue worker tops up news-queue.md every 3 hours; this desk is Howard's hand on the queue.</p>
 <select id="qSec"><option>Local</option><option>Regional</option><option>National</option><option>World</option></select>

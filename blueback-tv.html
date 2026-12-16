@@ -141,6 +141,7 @@ const CHANNELS=[
  {n:23,name:"Granicus View 21",desc:"Kansas City Granicus archive \u00b7 view 21",url:"https://archive-video.granicus.com/kansascity/kansascity_e5364c3b-442e-43e3-b8d8-9ed4d58254a3.mp4"}
 ];
 const EPG=[["6:00 AM","Morning Record","Main"],["9:00 AM","Tuesday Committees","Civic"],["12:00 PM","Midday Kansas City","Main"],["2:00 PM","Thursday Council (observe)","Civic"],["5:00 PM","SomethingGood Kitchen","SGKC"],["6:00 PM","Evening News","Main"],["7:00 PM","Youth & Schools","Youth"],["8:00 PM","Radio TV Live","Radio"],["10:00 PM","Dreamcatchers","Dream"],["11:00 PM","Late Record","Main"]];
+try{(JSON.parse(localStorage.getItem('bwn-tv-queue-additions')||'[]')).forEach(v=>CHANNELS.push({n:CHANNELS.length+1,name:v.name,desc:(v.desc||'Added by Howard Rice')+' · manual queue (this device)',url:v.url}))}catch(e){}
 const $=id=>document.getElementById(id);
 const deckA=$('deckA'),deckB=$('deckB'),slate=$('slate');
 let hls=null,activeDeck='A',current=null,sleepTimer=null,clockOffset=0;
