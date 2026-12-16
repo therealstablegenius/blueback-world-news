@@ -19,15 +19,15 @@ table{width:100%;border-collapse:collapse;font:14px Arial;margin:auto}td,th{padd
 <p>Local admin. Saves in <b>this browser</b> only — export to publish. No server backend yet.</p></header>
 <main>
 <section class="card" id="gate"><div class="tag">Passcode</div><h2>Convenience gate only</h2>
-<p class="src">This passcode keeps casual taps out. It is <b>not security</b> — anyone can read this page's code. Default: <b>blueback</b> (change ADMIN_PASSCODE in the source).</p>
+<p class="src">This passcode keeps casual taps out. It is <b>not security</b> — anyone can read this page's code. Howard, Asia, and Aila each have their own passcode. Howard can change them inside.</p>
 <input id="pass" type="password" placeholder="Passcode"><button class="btn" onclick="unlock()">Open Admin</button><p id="gateMsg" class="src"></p></section>
 
 <div id="desk" style="display:none">
-<section class="card"><div class="tag">Site Status</div><h2>What's live</h2>
+<section class="card"><div class="tag" data-adminonly="1">Site Status</div><h2>What's live</h2>
 <p><a href="index.html">Front page</a> · <a href="committees.html">Committees</a> · <a href="high-school.html">High School (Aila Abernathy)</a> · <a href="college.html">College (Asia Abernathy)</a> · <a href="blueback-tv.html">Blueback TV</a></p>
 <p class="src">Public: blueback-world-news.pages.dev is live. bluebackworldnews.com still behind Cloudflare Access gate — do not call the .com live until it returns 200 publicly. Watch is set.</p></section>
 
-<section class="card" style="border-color:var(--accent)"><div class="tag">Manual Story Input — Howard's Desk</div><h2>Write a story, see it on the front page</h2>
+<section class="card" id="manualCard" style="border-color:var(--accent)"><div class="tag" id="manualTag">Manual Story Input — Howard's Desk</div><h2>Write a story, see it on the front page</h2>
 <p class="src">Saves to <b>this device</b> and appears immediately in its section on the front page on this device, labeled Manual entry. Export the record to publish it for everybody.</p>
 <select id="mSec"><option>Local</option><option>Regional</option><option>National</option><option>World</option><option>Music</option><option>Theater</option><option>Sports</option><option>Civic</option><option>Housing</option><option>Youth</option><option>Jobs</option><option>Opinion</option></select>
 <input id="mHead" placeholder="Headline"><textarea id="mBody" rows="7" placeholder="Story body — your words"></textarea>
@@ -37,20 +37,20 @@ table{width:100%;border-collapse:collapse;font:14px Arial;margin:auto}td,th{padd
 <button class="btn ghost" onclick="download('manual-story-records.js',manual.map(r=>'['+r.slice(0,6).map(x=>JSON.stringify(x)).join(',')+'],').join('\n'))">Export Publish-Ready Records</button>
 <a class="btn ghost" href="index.html">View Front Page</a><div id="manualList"></div></section>
 
-<section class="card" style="border-color:var(--accent)"><div class="tag">TV Queue — Manual Fill</div><h2>Add a video to Blueback TV</h2>
+<section class="card" style="border-color:var(--accent)"><div class="tag" data-adminonly="1">TV Queue — Manual Fill</div><h2>Add a video to Blueback TV</h2>
 <p class="src">Paste a video URL and title. It appends to the TV guide on <b>this device</b> immediately. Export to publish for everybody.</p>
 <input id="tTitle" placeholder="Video title"><input id="tDesc" placeholder="Description (optional)"><input id="tUrl" placeholder="Video URL — MP4, HLS .m3u8, YouTube, Granicus">
 <button class="btn" onclick="addTv()">Add to TV Queue (this device)</button>
 <button class="btn ghost" onclick="download('tv-queue-additions.json',JSON.stringify(tvq,null,2))">Export TV Queue JSON</button>
 <a class="btn ghost" href="blueback-tv.html">Open Blueback TV</a><div id="tvqList"></div></section>
 
-<section class="card" style="border-color:var(--accent)"><div class="tag">Sections Up / Down</div><h2>Take a section down, bring it back</h2>
+<section class="card" style="border-color:var(--accent)"><div class="tag" data-adminonly="1">Sections Up / Down</div><h2>Take a section down, bring it back</h2>
 <p class="src">Down sections hide from the top bar and front page on <b>this device</b>. Export the config to make it permanent for everybody.</p>
 <div id="secToggles"></div>
 <button class="btn ghost" onclick="download('section-toggles.json',JSON.stringify(toggles,null,2))">Export Section Config</button>
 <button class="btn ghost" onclick="toggles={};save('bwn-section-toggles',toggles);renderToggles()">All Sections Up</button></section>
 
-<section class="card"><div class="tag">Story Queue Manager</div><h2>Local · Regional · National · World</h2>
+<section class="card"><div class="tag" data-adminonly="1">Story Queue Manager</div><h2>Local · Regional · National · World</h2>
 <p class="src">National/World require a Kansas City angle. Queue worker tops up news-queue.md every 3 hours; this desk is Howard's hand on the queue.</p>
 <select id="qSec"><option>Local</option><option>Regional</option><option>National</option><option>World</option></select>
 <input id="qHead" placeholder="Headline"><textarea id="qAngle" placeholder="KC angle — what it means on this block"></textarea>
@@ -61,14 +61,14 @@ table{width:100%;border-collapse:collapse;font:14px Arial;margin:auto}td,th{padd
 <button class="btn ghost" onclick="download('news-queue.md',queueMd())">Export Markdown</button>
 <div id="queueList"></div></section>
 
-<section class="card"><div class="tag">TV Channel Manager</div><h2>Blueback TV channels</h2>
+<section class="card"><div class="tag" data-adminonly="1">TV Channel Manager</div><h2>Blueback TV channels</h2>
 <input id="cName" placeholder="Channel name"><input id="cDesc" placeholder="Description"><input id="cUrl" placeholder="Stream / clip URL (HLS, MP4, YouTube, Granicus)">
 <button class="btn" onclick="addChan()">Add Channel</button>
 <button class="btn ghost" onclick="download('channels.json',JSON.stringify(chans,null,2))">Export Channels JSON</button>
 <button class="btn ghost" onclick="download('channels.js','const CHANNELS='+JSON.stringify(chans,null,1)+';')">Export CHANNELS JS</button>
 <div id="chanList"></div></section>
 
-<section class="card"><div class="tag">Ordinance Weekly Slot</div><h2>Civic Record editor</h2>
+<section class="card"><div class="tag" data-adminonly="1">Ordinance Weekly Slot</div><h2>Civic Record editor</h2>
 <p class="src">Only this slot changes weekly, Thursdays when the Clerk releases the docket. Titles verified against file numbers or it doesn't print.</p>
 <input id="oFile" placeholder="File number (6 digits)"><input id="oName" placeholder="Short name">
 <textarea id="oSyn" placeholder="Layman's synopsis"></textarea>
@@ -77,11 +77,11 @@ table{width:100%;border-collapse:collapse;font:14px Arial;margin:auto}td,th{padd
 <button class="btn ghost" onclick="download('weekly-ordinances.js','const WEEKLY_ORDINANCES='+JSON.stringify(ords)+';')">Export WEEKLY_ORDINANCES JS</button>
 <div id="ordList"></div></section>
 
-<section class="card"><div class="tag">Forms Inbox</div><h2>Submissions in this browser</h2>
+<section class="card"><div class="tag" data-adminonly="1">Forms Inbox</div><h2>Submissions in this browser</h2>
 <p class="src">Site forms save to the visitor's browser (no backend inbox yet), so this shows submissions made on this device.</p>
 <button class="btn ghost" onclick="renderInbox()">Refresh Inbox</button><div id="inbox"></div></section>
 
-<section class="card"><div class="tag">Quick Links</div><h2>Clerk &amp; control room</h2>
+<section class="card"><div class="tag" data-adminonly="1">Quick Links</div><h2>Clerk &amp; control room</h2>
 <p>
 <a class="btn ghost" href="https://kansascity.legistar.com/Calendar.aspx" target="_blank" rel="noopener">Legistar Calendar</a>
 <a class="btn ghost" href="https://clerk.kcmo.gov/Legislation.aspx" target="_blank" rel="noopener">Legislation Search</a>
@@ -90,18 +90,28 @@ table{width:100%;border-collapse:collapse;font:14px Arial;margin:auto}td,th{padd
 <a class="btn ghost" href="https://github.com/therealstablegenius/blueback-world-news" target="_blank" rel="noopener">GitHub Repo</a>
 <a class="btn ghost" href="https://dash.cloudflare.com/" target="_blank" rel="noopener">Cloudflare Dashboard</a>
 </p></section>
+<section class="card" id="passCard"><div class="tag">Passcodes — Howard Only</div><h2>Change passcodes</h2>
+<p class="src">Saved in this browser. Convenience gate only, not server security.</p>
+<label>Howard (admin)<input id="pcAdmin" placeholder="New admin passcode"></label>
+<label>Asia Abernathy (College)<input id="pcAsia" placeholder="New Asia passcode"></label>
+<label>Aila Abernathy (High School)<input id="pcAila" placeholder="New Aila passcode"></label>
+<button class="btn" onclick="savePasscodes()">Save Passcodes</button><p id="pcMsg" class="src"></p></section>
 </div>
 </main>
 <footer><p>Publisher disclosure: Blueback World News is published by Howard Rice, a candidate for 3rd District In-District and a City of Kansas City employee.</p></footer>
 <script>
-const ADMIN_PASSCODE="blueback"; /* convenience only, not security */
+const DEFAULT_PASSCODES={admin:"blueback",asia:"asia-umkc",aila:"aila-kauffman"}; /* convenience only, not security */
+let role=null;
+function passcodes(){return Object.assign({},DEFAULT_PASSCODES,load('bwn-passcodes',{}))}
 const $=id=>document.getElementById(id);
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
 const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
 let queue=load('bwn-admin-queue',[]);
 let chans=load('bwn-admin-channels',[{"n": 1, "name": "Blueback Main", "desc": "Flagship news, council, community \u2014 DEMO feed until launch", "url": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8"}, {"n": 2, "name": "Blueback Radio TV", "desc": "Radio on camera \u2014 no 24/7 stream URL yet", "url": ""}, {"n": 3, "name": "Civic Record TV", "desc": "Tuesday committees, Thursday council explained", "url": ""}, {"n": 4, "name": "SomethingGood KC", "desc": "My Gifted Hands Catering on screen", "url": ""}, {"n": 5, "name": "Dreamcatchers", "desc": "Stories, voice, the dream book", "url": ""}, {"n": 6, "name": "Youth & Schools", "desc": "Asia Abernathy UMKC \u00b7 Aila Abernathy Kauffman", "url": ""}, {"n": 7, "name": "Council Clip 14624", "desc": "Kansas City Granicus meeting clip 14624", "url": "https://kansascity.granicus.com/player/clip/14624"}, {"n": 8, "name": "Council Clip 14617", "desc": "Kansas City Granicus meeting clip 14617", "url": "https://kansascity.granicus.com/player/clip/14617"}, {"n": 9, "name": "Council Clip 14613", "desc": "Kansas City Granicus meeting clip 14613", "url": "https://kansascity.granicus.com/player/clip/14613"}, {"n": 10, "name": "Council Clip 14611", "desc": "Kansas City Granicus meeting clip 14611", "url": "https://kansascity.granicus.com/player/clip/14611"}, {"n": 11, "name": "Finance/Gov/Public Safety Dec 8, 2026", "desc": "Kansas City Granicus archive \\u00b7 view 62 \\u00b7 Dec 8, 2026", "url": "https://archive-video.granicus.com/kansascity/kansascity_542d3cca-8280-4b7a-af2d-9d4fc1842321.mp4"}, {"n": 12, "name": "Finance/Gov/Public Safety Dec 1, 2026", "desc": "Kansas City Granicus archive \\u00b7 view 62 \\u00b7 Dec 1, 2026", "url": "https://archive-video.granicus.com/kansascity/kansascity_25ffef4b-d42e-4f50-839f-b3ce6db5a68c.mp4"}, {"n": 13, "name": "Finance/Gov/Public Safety Nov 23, 2026", "desc": "Kansas City Granicus archive \\u00b7 view 62 \\u00b7 Nov 23, 2026", "url": "https://archive-video.granicus.com/kansascity/kansascity_61122448-f589-437d-9261-79047ed8a0f3.mp4"}, {"n": 14, "name": "Transportation/Infrastructure Dec 16, 2026", "desc": "Kansas City Granicus archive \\u00b7 view 63 \\u00b7 Dec 16, 2026", "url": "https://archive-video.granicus.com/kansascity/kansascity_ff46bb7b-5768-45e6-8674-0fd6fc5e29be.mp4"}, {"n": 15, "name": "Transportation/Infrastructure Dec 8, 2026", "desc": "Kansas City Granicus archive \\u00b7 view 63 \\u00b7 Dec 8, 2026", "url": "https://archive-video.granicus.com/kansascity/kansascity_092a120c-80d9-49ad-960e-319c9807208e.mp4"}, {"n": 16, "name": "Transportation/Infrastructure Nov 10, 2026", "desc": "Kansas City Granicus archive \\u00b7 view 63 \\u00b7 Nov 10, 2026", "url": "https://archive-video.granicus.com/kansascity/kansascity_2604e183-dae2-4663-9af6-f3abc09a60df.mp4"}, {"n": 17, "name": "Neighborhood Planning Dec 15, 2026", "desc": "Kansas City Granicus archive \\u00b7 view 64 \\u00b7 Dec 15, 2026", "url": "https://archive-video.granicus.com/kansascity/kansascity_b3c66dc6-04a8-4105-b545-e3e259f43631.mp4"}, {"n": 18, "name": "Neighborhood Planning Dec 8, 2026", "desc": "Kansas City Granicus archive \\u00b7 view 64 \\u00b7 Dec 8, 2026", "url": "https://archive-video.granicus.com/kansascity/kansascity_683154b2-3d4a-479c-9d63-b6cb91200bc2.mp4"}, {"n": 19, "name": "Neighborhood Planning Dec 1, 2026", "desc": "Kansas City Granicus archive \\u00b7 view 64 \\u00b7 Dec 1, 2026", "url": "https://archive-video.granicus.com/kansascity/kansascity_b69e4fff-19ab-424c-ac5e-5afdc40f343d.mp4"}, {"n": 20, "name": "Granicus View 35", "desc": "Kansas City Granicus archive \\u00b7 view 35", "url": "https://archive-video.granicus.com/kansascity/kansascity_7d1da29b-df90-4afc-bc51-8bc4b9c8a400.mp4"}, {"n": 21, "name": "Granicus View 35", "desc": "Kansas City Granicus archive \\u00b7 view 35", "url": "https://archive-video.granicus.com/kansascity/kansascity_592b716b-0e6a-4e47-bd60-89c4a2c1ce3e.mp4"}, {"n": 22, "name": "Granicus View 21", "desc": "Kansas City Granicus archive \\u00b7 view 21", "url": "https://archive-video.granicus.com/kansascity/kansascity_7ba55166-ad32-4051-bb13-01ecaed40540.mp4"}, {"n": 23, "name": "Granicus View 21", "desc": "Kansas City Granicus archive \\u00b7 view 21", "url": "https://archive-video.granicus.com/kansascity/kansascity_e5364c3b-442e-43e3-b8d8-9ed4d58254a3.mp4"}]);
 let ords=load('bwn-admin-ordinances',[]);
-function unlock(){if($('pass').value===ADMIN_PASSCODE){$('gate').style.display='none';$('desk').style.display='block';renderAll()}else{$('gateMsg').textContent='Wrong passcode.'}}
+function unlock(){const v=$('pass').value.trim(),pc=passcodes();role=v===pc.admin?'admin':v===pc.asia?'asia':v===pc.aila?'aila':null;if(!role){$('gateMsg').textContent='Wrong passcode.';return}$('gate').style.display='none';$('desk').style.display='block';applyRole();renderAll()}
+function applyRole(){const reporter=role!=='admin';document.querySelectorAll('[data-adminonly]').forEach(e=>{e.closest('section').style.display=reporter?'none':''});$('passCard').style.display=reporter?'none':'';if(role==='asia'){$('mSec').innerHTML='<option>Youth</option><option>College</option>';$('mSec').value='Youth';$('manualTag').textContent='Manual Story Input — Asia Abernathy, College Reporter · UMKC'}if(role==='aila'){$('mSec').innerHTML='<option>Youth</option><option>High School</option>';$('mSec').value='Youth';$('manualTag').textContent='Manual Story Input — Aila Abernathy, High School Reporter · Kauffman School'}}
+function savePasscodes(){const pc=passcodes();if($('pcAdmin').value.trim())pc.admin=$('pcAdmin').value.trim();if($('pcAsia').value.trim())pc.asia=$('pcAsia').value.trim();if($('pcAila').value.trim())pc.aila=$('pcAila').value.trim();save('bwn-passcodes',pc);$('pcMsg').textContent='Passcodes saved in this browser.'}
 function download(name,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));a.download=name;a.click()}
 function esc(s){return String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function addStory(){const s={section:$('qSec').value,headline:$('qHead').value.trim(),angle:$('qAngle').value.trim(),source:$('qSource').value.trim(),url:$('qUrl').value.trim(),status:$('qStatus').value,at:new Date().toISOString()};if(!s.headline)return alert('Headline required');if((s.section==='National'||s.section==='World')&&!s.angle)return alert('KC angle required for National/World');queue.push(s);save('bwn-admin-queue',queue);renderQueue()}
@@ -116,5 +126,15 @@ function addOrd(){const o=[$('oFile').value.trim(),$('oName').value.trim(),$('oS
 function delOrd(i){ords.splice(i,1);save('bwn-admin-ordinances',ords);renderOrds()}
 function renderOrds(){$('ordList').innerHTML=ords.length?'<table><tr><th>File</th><th>Name</th><th>Synopsis</th><th></th></tr>'+ords.map((o,i)=>`<tr><td>${esc(o[0])}</td><td>${esc(o[1])}</td><td>${esc(o[2])}</td><td><button class="btn ghost" onclick="delOrd(${i})">Delete</button></td></tr>`).join('')+'</table>':'<p class="src">No ordinances staged. Export replaces WEEKLY_ORDINANCES in index.html.</p>'}
 function renderInbox(){const keys=['bwn-newsletter','bwn-subs','bwn-ads','bwn-letters','bwn-editorials','bwn-milestones'];$('inbox').innerHTML=keys.map(k=>{const a=load(k,[]);return `<h3>${k} (${a.length})</h3>`+(a.length?'<pre>'+esc(JSON.stringify(a,null,2))+'</pre>':'<p class="src">None on this device.</p>')}).join('')}
-function renderAll(){renderQueue();renderChans();renderOrds();renderInbox()}
+let manual=load('bwn-manual-stories',[]),tvq=load('bwn-tv-queue-additions',[]),toggles=load('bwn-section-toggles',{});
+function addManual(){const by=role==='asia'?'Asia Abernathy':role==='aila'?'Aila Abernathy':'Howard Rice';const r=[$('mSec').value,$('mHead').value.trim(),$('mBody').value.trim(),$('mSource').value.trim()||by,$('mUrl').value.trim(),$('mPhoto').value.trim(),by];if(!r[1]||!r[2])return alert('Headline and body required');manual.unshift(r);save('bwn-manual-stories',manual);renderManual();alert('Published to front page on this device.')}
+function delManual(i){manual.splice(i,1);save('bwn-manual-stories',manual);renderManual()}
+function renderManual(){$('manualList').innerHTML=manual.length?manual.map((r,i)=>`<p><b>${esc(r[0])}: ${esc(r[1])}</b> <span class="src">by ${esc(r[6]||'Howard Rice')}</span> <button class="btn ghost" onclick="delManual(${i})">Delete</button></p>`).join(''):'<p class="src">No manual stories yet.</p>'}
+function addTv(){const t={title:$('tTitle').value.trim(),desc:$('tDesc').value.trim(),url:$('tUrl').value.trim()};if(!t.title||!t.url)return alert('Title and URL required');tvq.push(t);save('bwn-tv-queue-additions',tvq);renderTvq()}
+function delTv(i){tvq.splice(i,1);save('bwn-tv-queue-additions',tvq);renderTvq()}
+function renderTvq(){$('tvqList').innerHTML=tvq.length?tvq.map((t,i)=>`<p><b>${esc(t.title)}</b> <button class="btn ghost" onclick="delTv(${i})">Delete</button></p>`).join(''):'<p class="src">No queue additions.</p>'}
+const SECTIONS=['Local','Regional','National','World','Music','Theater','Sports','Civic','Housing','Youth','Jobs','Opinion','Games'];
+function toggleSec(n){toggles[n]=toggles[n]==='down'?'up':'down';save('bwn-section-toggles',toggles);renderToggles()}
+function renderToggles(){$('secToggles').innerHTML=SECTIONS.map(n=>`<button class="btn ${toggles[n]==='down'?'':'ghost'}" onclick="toggleSec('${n}')">${n}: ${toggles[n]==='down'?'DOWN':'UP'}</button>`).join('')}
+function renderAll(){renderManual();renderTvq();renderToggles();renderQueue();renderChans();renderOrds();renderInbox()}
 </script></body></html>
