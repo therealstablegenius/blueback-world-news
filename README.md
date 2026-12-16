@@ -47,7 +47,7 @@ syndication slots are marked until Black press agreements are signed.
 - ELI V53 Workstation: https://eliworkstation.com
 - Howard Rice for 3rd District: https://howardricefor3rd.com
 - AFROLEDGER Nucleus (Base Sepolia rehearsal): https://nucleus.afroledger.org
-- KC Fireworks Guide: https://kc-fireworks-guide.pages.dev
+- KC Fireworks Guide PWA: https://kc-fireworks-guide.pages.dev (source: https://github.com/therealstablegenius/fireworks-hrm)
 
 ## The suite
 
