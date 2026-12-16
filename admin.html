@@ -1,0 +1,97 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin — Blueback World News</title><style>
+:root{--bg:#0a101d;--panel:#101b2e;--line:#283754;--text:#f3f7ff;--muted:#bac9e1;--accent:#83baff}
+*{box-sizing:border-box;text-align:center}body{margin:0;background:var(--bg);color:var(--text);font-family:Georgia,serif;display:flex;flex-direction:column;align-items:center}
+a{color:var(--accent)}header,main,footer{width:100%;max-width:880px;margin:auto;padding:16px}
+#topbar a{color:#f3f7ff;text-decoration:none;padding:7px 12px;border:1px solid #283754;border-radius:999px;background:#101b2e}
+#topbar{position:sticky;top:0;z-index:50;background:#0a101d;border-bottom:2px solid #83baff;padding:10px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;font-weight:700;width:100%}
+h1{font-size:clamp(32px,7vw,56px)}h1 .b{color:var(--accent)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin:0 auto 16px}
+.tag{font:700 11px Arial;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0d1626;color:var(--text);font:16px Arial;margin:6px 0}
+.btn{display:inline-block;background:var(--accent);color:#06101f;border:0;border-radius:999px;padding:12px 18px;font:700 15px Arial;cursor:pointer;margin:4px;min-height:48px}
+.btn.ghost{background:none;color:var(--accent);border:1px solid var(--accent)}
+table{width:100%;border-collapse:collapse;font:14px Arial;margin:auto}td,th{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+.src{font:12px Arial;color:var(--muted)}pre{white-space:pre-wrap;text-align:left;background:#0d1626;padding:12px;border-radius:10px;overflow:auto}
+</style></head><body>
+<nav id="topbar"><a href="index.html">Front Page</a><a href="committees.html">Standing Committees</a><a href="high-school.html">High School</a><a href="college.html">College</a><a href="blueback-tv.html">Blueback TV</a><a href="admin.html">Admin</a></nav>
+<header><div class="tag">Howard Rice Media · Newsroom Desk</div><h1><span class="b">Blueback</span> Admin</h1>
+<p>Local admin. Saves in <b>this browser</b> only — export to publish. No server backend yet.</p></header>
+<main>
+<section class="card" id="gate"><div class="tag">Passcode</div><h2>Convenience gate only</h2>
+<p class="src">This passcode keeps casual taps out. It is <b>not security</b> — anyone can read this page's code. Default: <b>blueback</b> (change ADMIN_PASSCODE in the source).</p>
+<input id="pass" type="password" placeholder="Passcode"><button class="btn" onclick="unlock()">Open Admin</button><p id="gateMsg" class="src"></p></section>
+
+<div id="desk" style="display:none">
+<section class="card"><div class="tag">Site Status</div><h2>What's live</h2>
+<p><a href="index.html">Front page</a> · <a href="committees.html">Committees</a> · <a href="high-school.html">High School (Aila Abernathy)</a> · <a href="college.html">College (Asia Abernathy)</a> · <a href="blueback-tv.html">Blueback TV</a></p>
+<p class="src">Public: blueback-world-news.pages.dev is live. bluebackworldnews.com still behind Cloudflare Access gate — do not call the .com live until it returns 200 publicly. Watch is set.</p></section>
+
+<section class="card"><div class="tag">Story Queue Manager</div><h2>Local · Regional · National · World</h2>
+<p class="src">National/World require a Kansas City angle. Queue worker tops up news-queue.md every 3 hours; this desk is Howard's hand on the queue.</p>
+<select id="qSec"><option>Local</option><option>Regional</option><option>National</option><option>World</option></select>
+<input id="qHead" placeholder="Headline"><textarea id="qAngle" placeholder="KC angle — what it means on this block"></textarea>
+<input id="qSource" placeholder="Source name"><input id="qUrl" placeholder="Original URL">
+<select id="qStatus"><option>queued</option><option>used</option><option>held</option></select>
+<button class="btn" onclick="addStory()">Add Story</button>
+<button class="btn ghost" onclick="download('news-queue.json',JSON.stringify(queue,null,2))">Export JSON</button>
+<button class="btn ghost" onclick="download('news-queue.md',queueMd())">Export Markdown</button>
+<div id="queueList"></div></section>
+
+<section class="card"><div class="tag">TV Channel Manager</div><h2>Blueback TV channels</h2>
+<input id="cName" placeholder="Channel name"><input id="cDesc" placeholder="Description"><input id="cUrl" placeholder="Stream / clip URL (HLS, MP4, YouTube, Granicus)">
+<button class="btn" onclick="addChan()">Add Channel</button>
+<button class="btn ghost" onclick="download('channels.json',JSON.stringify(chans,null,2))">Export Channels JSON</button>
+<button class="btn ghost" onclick="download('channels.js','const CHANNELS='+JSON.stringify(chans,null,1)+';')">Export CHANNELS JS</button>
+<div id="chanList"></div></section>
+
+<section class="card"><div class="tag">Ordinance Weekly Slot</div><h2>Civic Record editor</h2>
+<p class="src">Only this slot changes weekly, Thursdays when the Clerk releases the docket. Titles verified against file numbers or it doesn't print.</p>
+<input id="oFile" placeholder="File number (6 digits)"><input id="oName" placeholder="Short name">
+<textarea id="oSyn" placeholder="Layman's synopsis"></textarea>
+<select id="oKind"><option>Debate</option><option>Consent</option></select>
+<button class="btn" onclick="addOrd()">Add Ordinance</button>
+<button class="btn ghost" onclick="download('weekly-ordinances.js','const WEEKLY_ORDINANCES='+JSON.stringify(ords)+';')">Export WEEKLY_ORDINANCES JS</button>
+<div id="ordList"></div></section>
+
+<section class="card"><div class="tag">Forms Inbox</div><h2>Submissions in this browser</h2>
+<p class="src">Site forms save to the visitor's browser (no backend inbox yet), so this shows submissions made on this device.</p>
+<button class="btn ghost" onclick="renderInbox()">Refresh Inbox</button><div id="inbox"></div></section>
+
+<section class="card"><div class="tag">Quick Links</div><h2>Clerk &amp; control room</h2>
+<p>
+<a class="btn ghost" href="https://kansascity.legistar.com/Calendar.aspx" target="_blank" rel="noopener">Legistar Calendar</a>
+<a class="btn ghost" href="https://clerk.kcmo.gov/Legislation.aspx" target="_blank" rel="noopener">Legislation Search</a>
+<a class="btn ghost" href="https://www.kcmo.gov/city-hall/clerk" target="_blank" rel="noopener">City Clerk FAQ</a>
+<a class="btn ghost" href="https://www.kcmo.gov/?splash=https%3a%2f%2fportal.laserfiche.com%2fPortal%2f%3frepo%3dr-f11ca808&____isexternal=true" target="_blank" rel="noopener">Laserfiche Research</a>
+<a class="btn ghost" href="https://github.com/therealstablegenius/blueback-world-news" target="_blank" rel="noopener">GitHub Repo</a>
+<a class="btn ghost" href="https://dash.cloudflare.com/" target="_blank" rel="noopener">Cloudflare Dashboard</a>
+</p></section>
+</div>
+</main>
+<footer><p>Publisher disclosure: Blueback World News is published by Howard Rice, a candidate for 3rd District In-District and a City of Kansas City employee.</p></footer>
+<script>
+const ADMIN_PASSCODE="blueback"; /* convenience only, not security */
+const $=id=>document.getElementById(id);
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+let queue=load('bwn-admin-queue',[]);
+let chans=load('bwn-admin-channels',[{"n": 1, "name": "Blueback Main", "desc": "Flagship news, council, community \u2014 DEMO feed until launch", "url": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8"}, {"n": 2, "name": "Blueback Radio TV", "desc": "Radio on camera \u2014 no 24/7 stream URL yet", "url": ""}, {"n": 3, "name": "Civic Record TV", "desc": "Tuesday committees, Thursday council explained", "url": ""}, {"n": 4, "name": "SomethingGood KC", "desc": "My Gifted Hands Catering on screen", "url": ""}, {"n": 5, "name": "Dreamcatchers", "desc": "Stories, voice, the dream book", "url": ""}, {"n": 6, "name": "Youth & Schools", "desc": "Asia Abernathy UMKC \u00b7 Aila Abernathy Kauffman", "url": ""}, {"n": 7, "name": "Council Clip 14624", "desc": "Kansas City Granicus meeting clip 14624", "url": "https://kansascity.granicus.com/player/clip/14624"}, {"n": 8, "name": "Council Clip 14617", "desc": "Kansas City Granicus meeting clip 14617", "url": "https://kansascity.granicus.com/player/clip/14617"}, {"n": 9, "name": "Council Clip 14613", "desc": "Kansas City Granicus meeting clip 14613", "url": "https://kansascity.granicus.com/player/clip/14613"}, {"n": 10, "name": "Council Clip 14611", "desc": "Kansas City Granicus meeting clip 14611", "url": "https://kansascity.granicus.com/player/clip/14611"}, {"n": 11, "name": "Finance/Gov/Public Safety Dec 8, 2026", "desc": "Kansas City Granicus archive \\u00b7 view 62 \\u00b7 Dec 8, 2026", "url": "https://archive-video.granicus.com/kansascity/kansascity_542d3cca-8280-4b7a-af2d-9d4fc1842321.mp4"}, {"n": 12, "name": "Finance/Gov/Public Safety Dec 1, 2026", "desc": "Kansas City Granicus archive \\u00b7 view 62 \\u00b7 Dec 1, 2026", "url": "https://archive-video.granicus.com/kansascity/kansascity_25ffef4b-d42e-4f50-839f-b3ce6db5a68c.mp4"}, {"n": 13, "name": "Finance/Gov/Public Safety Nov 23, 2026", "desc": "Kansas City Granicus archive \\u00b7 view 62 \\u00b7 Nov 23, 2026", "url": "https://archive-video.granicus.com/kansascity/kansascity_61122448-f589-437d-9261-79047ed8a0f3.mp4"}, {"n": 14, "name": "Transportation/Infrastructure Dec 16, 2026", "desc": "Kansas City Granicus archive \\u00b7 view 63 \\u00b7 Dec 16, 2026", "url": "https://archive-video.granicus.com/kansascity/kansascity_ff46bb7b-5768-45e6-8674-0fd6fc5e29be.mp4"}, {"n": 15, "name": "Transportation/Infrastructure Dec 8, 2026", "desc": "Kansas City Granicus archive \\u00b7 view 63 \\u00b7 Dec 8, 2026", "url": "https://archive-video.granicus.com/kansascity/kansascity_092a120c-80d9-49ad-960e-319c9807208e.mp4"}, {"n": 16, "name": "Transportation/Infrastructure Nov 10, 2026", "desc": "Kansas City Granicus archive \\u00b7 view 63 \\u00b7 Nov 10, 2026", "url": "https://archive-video.granicus.com/kansascity/kansascity_2604e183-dae2-4663-9af6-f3abc09a60df.mp4"}, {"n": 17, "name": "Neighborhood Planning Dec 15, 2026", "desc": "Kansas City Granicus archive \\u00b7 view 64 \\u00b7 Dec 15, 2026", "url": "https://archive-video.granicus.com/kansascity/kansascity_b3c66dc6-04a8-4105-b545-e3e259f43631.mp4"}, {"n": 18, "name": "Neighborhood Planning Dec 8, 2026", "desc": "Kansas City Granicus archive \\u00b7 view 64 \\u00b7 Dec 8, 2026", "url": "https://archive-video.granicus.com/kansascity/kansascity_683154b2-3d4a-479c-9d63-b6cb91200bc2.mp4"}, {"n": 19, "name": "Neighborhood Planning Dec 1, 2026", "desc": "Kansas City Granicus archive \\u00b7 view 64 \\u00b7 Dec 1, 2026", "url": "https://archive-video.granicus.com/kansascity/kansascity_b69e4fff-19ab-424c-ac5e-5afdc40f343d.mp4"}, {"n": 20, "name": "Granicus View 35", "desc": "Kansas City Granicus archive \\u00b7 view 35", "url": "https://archive-video.granicus.com/kansascity/kansascity_7d1da29b-df90-4afc-bc51-8bc4b9c8a400.mp4"}, {"n": 21, "name": "Granicus View 35", "desc": "Kansas City Granicus archive \\u00b7 view 35", "url": "https://archive-video.granicus.com/kansascity/kansascity_592b716b-0e6a-4e47-bd60-89c4a2c1ce3e.mp4"}, {"n": 22, "name": "Granicus View 21", "desc": "Kansas City Granicus archive \\u00b7 view 21", "url": "https://archive-video.granicus.com/kansascity/kansascity_7ba55166-ad32-4051-bb13-01ecaed40540.mp4"}, {"n": 23, "name": "Granicus View 21", "desc": "Kansas City Granicus archive \\u00b7 view 21", "url": "https://archive-video.granicus.com/kansascity/kansascity_e5364c3b-442e-43e3-b8d8-9ed4d58254a3.mp4"}]);
+let ords=load('bwn-admin-ordinances',[]);
+function unlock(){if($('pass').value===ADMIN_PASSCODE){$('gate').style.display='none';$('desk').style.display='block';renderAll()}else{$('gateMsg').textContent='Wrong passcode.'}}
+function download(name,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));a.download=name;a.click()}
+function esc(s){return String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function addStory(){const s={section:$('qSec').value,headline:$('qHead').value.trim(),angle:$('qAngle').value.trim(),source:$('qSource').value.trim(),url:$('qUrl').value.trim(),status:$('qStatus').value,at:new Date().toISOString()};if(!s.headline)return alert('Headline required');if((s.section==='National'||s.section==='World')&&!s.angle)return alert('KC angle required for National/World');queue.push(s);save('bwn-admin-queue',queue);renderQueue()}
+function delStory(i){queue.splice(i,1);save('bwn-admin-queue',queue);renderQueue()}
+function editStory(i){const s=queue[i];$('qSec').value=s.section;$('qHead').value=s.headline;$('qAngle').value=s.angle;$('qSource').value=s.source;$('qUrl').value=s.url;$('qStatus').value=s.status;delStory(i)}
+function renderQueue(){$('queueList').innerHTML=queue.length?'<table><tr><th>Section</th><th>Headline</th><th>Status</th><th></th></tr>'+queue.map((s,i)=>`<tr><td>${esc(s.section)}</td><td><b>${esc(s.headline)}</b><br><span class="src">${esc(s.angle)} — ${esc(s.source)}</span></td><td>${esc(s.status)}</td><td><button class="btn ghost" onclick="editStory(${i})">Edit</button><button class="btn ghost" onclick="delStory(${i})">Delete</button></td></tr>`).join('')+'</table>':'<p class="src">Queue empty in this browser.</p>'}
+function queueMd(){return '# Blueback News Queue\n\n'+['Local','Regional','National','World'].map(sec=>'## '+sec+'\n'+queue.filter(s=>s.section===sec).map(s=>`- **${s.headline}** (${s.status}) — ${s.angle} Source: ${s.source} ${s.url}`).join('\n')).join('\n\n')}
+function addChan(){const c={n:chans.length+1,name:$('cName').value.trim(),desc:$('cDesc').value.trim(),url:$('cUrl').value.trim()};if(!c.name)return alert('Channel name required');chans.push(c);save('bwn-admin-channels',chans);renderChans()}
+function delChan(i){chans.splice(i,1);chans.forEach((c,j)=>c.n=j+1);save('bwn-admin-channels',chans);renderChans()}
+function renderChans(){$('chanList').innerHTML='<table><tr><th>#</th><th>Channel</th><th>URL</th><th></th></tr>'+chans.map((c,i)=>`<tr><td>${c.n}</td><td><b>${esc(c.name)}</b><br><span class="src">${esc(c.desc)}</span></td><td class="src">${c.url?`<a href="${esc(c.url)}" target="_blank" rel="noopener">open</a>`:'stream pending'}</td><td><button class="btn ghost" onclick="delChan(${i})">Delete</button></td></tr>`).join('')+'</table>'}
+function addOrd(){const o=[$('oFile').value.trim(),$('oName').value.trim(),$('oSyn').value.trim()+' '+$('oKind').value+'.'];if(!o[0]||!o[1])return alert('File number and short name required');ords.push(o);save('bwn-admin-ordinances',ords);renderOrds()}
+function delOrd(i){ords.splice(i,1);save('bwn-admin-ordinances',ords);renderOrds()}
+function renderOrds(){$('ordList').innerHTML=ords.length?'<table><tr><th>File</th><th>Name</th><th>Synopsis</th><th></th></tr>'+ords.map((o,i)=>`<tr><td>${esc(o[0])}</td><td>${esc(o[1])}</td><td>${esc(o[2])}</td><td><button class="btn ghost" onclick="delOrd(${i})">Delete</button></td></tr>`).join('')+'</table>':'<p class="src">No ordinances staged. Export replaces WEEKLY_ORDINANCES in index.html.</p>'}
+function renderInbox(){const keys=['bwn-newsletter','bwn-subs','bwn-ads','bwn-letters','bwn-editorials','bwn-milestones'];$('inbox').innerHTML=keys.map(k=>{const a=load(k,[]);return `<h3>${k} (${a.length})</h3>`+(a.length?'<pre>'+esc(JSON.stringify(a,null,2))+'</pre>':'<p class="src">None on this device.</p>')}).join('')}
+function renderAll(){renderQueue();renderChans();renderOrds();renderInbox()}
+</script></body></html>
