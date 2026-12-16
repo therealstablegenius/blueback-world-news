@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blueback World News — Front Page Sketch (Issue 0 Sample)</title>
+<style>
+  :root{--bg:#0a101d;--panel:#101b2e;--line:#283754;--text:#f3f7ff;--muted:#bac9e1;--accent:#83baff}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font-family:ui-sans-system,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:1060px;margin:0 auto;padding:18px 16px 40px}
+  .paper{background:linear-gradient(180deg,#0d1626,var(--bg) 320px);border:1px solid var(--line);
+    border-radius:18px;padding:0 22px 20px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .utility{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;padding:12px 2px;
+    border-bottom:1px solid var(--line);color:var(--muted);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+  .utility b{color:var(--accent)}
+  .utility nav{display:flex;flex-wrap:wrap;gap:8px 16px}
+  .mast{text-align:center;padding:28px 6px 6px}
+  .kicker{color:var(--accent);font-size:11px;letter-spacing:.34em;text-transform:uppercase;margin-bottom:12px}
+  h1{margin:0;font-family:Georgia,"Times New Roman",serif;font-weight:700;
+    font-size:clamp(38px,8.5vw,84px);line-height:.98}
+  h1 .blue{color:var(--accent)}
+  .mission{margin:14px auto 0;max-width:640px;color:var(--muted);font-family:Georgia,serif;
+    font-style:italic;font-size:clamp(15px,2.6vw,20px);line-height:1.45}
+  .sections{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:16px 0 4px}
+  .sections span{border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;background:rgba(16,27,46,.65)}
+  .sections span.live{border-color:var(--accent);color:var(--accent)}
+  .grid{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-top:18px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .tag{color:var(--accent);font-size:11px;letter-spacing:.22em;text-transform:uppercase;margin-bottom:10px}
+  .lead h2{margin:0 0 10px;font-family:Georgia,serif;font-size:clamp(26px,4.5vw,42px);line-height:1.12}
+  .lead p,.card p{color:var(--muted);line-height:1.6;margin:0;font-size:15px}
+  .photo{height:210px;border-radius:10px;margin:14px 0;
+    background:linear-gradient(135deg,#16263f,#0d1626 55%,#1d3a5f);
+    display:flex;align-items:center;justify-content:center;color:var(--accent);
+    font-size:12px;letter-spacing:.18em;text-transform:uppercase;text-align:center;padding:12px}
+  .rail{display:grid;gap:16px;align-content:start}
+  .rail h3,.block h3{margin:0 0 8px;font-size:18px;line-height:1.3}
+  .listen{border-color:var(--accent)}
+  .play{display:inline-block;margin-top:12px;border:1px solid var(--accent);color:var(--accent);
+    border-radius:999px;padding:8px 16px;font-size:13px}
+  .blocks{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+  .ad{border-style:dashed;text-align:center;color:var(--muted)}
+  .disclosure{margin-top:18px;padding-top:12px;border-top:1px solid var(--line);
+    color:var(--muted);font-size:12px;line-height:1.55;text-align:center}
+  .note{color:var(--muted);font-size:13px;line-height:1.6;margin:14px 2px 0}
+  @media (max-width:720px){.grid,.blocks{grid-template-columns:1fr}.paper{padding:0 14px 14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<section class="paper">
+  <div class="utility">
+    <span><b>Weekly</b> · Kansas City, Missouri · Free · Issue 0 Sample</span>
+    <nav><span>Advertise</span><span>Pickup Locations</span><span>Archives</span><span>Subscribe</span><span>Contact</span></nav>
+  </div>
+  <div class="mast">
+    <div class="kicker">A Howard Rice Media Publication</div>
+    <h1><span class="blue">Blueback</span> World News</h1>
+    <p class="mission">From Kansas City's Urban Core to the world — local, regional, national.</p>
+  </div>
+  <div class="sections">
+    <span>Local</span><span>Regional</span><span>National</span><span>Opinion</span>
+    <span>Community</span><span>Sports</span><span>Obituaries</span>
+    <span class="live">Listen / Watch</span>
+  </div>
+
+  <div class="grid">
+    <article class="card lead">
+      <div class="tag">Top Story · Local</div>
+      <h2>The lead story headline goes here, big and plain</h2>
+      <div class="photo">Lead photo — Urban Core, shot by our contributors</div>
+      <p>Two or three sentences of the story, written for the neighbor picking this up at the
+      barbershop. What happened, why it matters on this block, and where to read the rest inside.
+      Policies, not personalities. Solutions, not sensationalism.</p>
+    </article>
+    <aside class="rail">
+      <div class="card listen">
+        <div class="tag">Blueback Radio</div>
+        <h3>This week's paper, on air</h3>
+        <p>Listen to the Blueback World News segment previewing this issue, and watch the video edition.</p>
+        <span class="play">▶ Listen / Watch</span>
+      </div>
+      <div class="card">
+        <div class="tag">The Blueback Position</div>
+        <h3>Our editorial, signed</h3>
+        <p>Where this paper stands, in the publisher's own name, every week.</p>
+      </div>
+      <div class="card">
+        <div class="tag">Pickup</div>
+        <h3>Free at 15–30 spots</h3>
+        <p>Barbershops, salons, churches, corner stores, and libraries along Prospect, Troost, and the 3rd District corridors. Map inside.</p>
+      </div>
+    </aside>
+  </div>
+
+  <div class="blocks">
+    <div class="card block"><div class="tag">Regional</div><h3>Missouri &amp; Kansas headline</h3><p>Regional story with the Kansas City angle, from Black press syndication and our own reporting.</p></div>
+    <div class="card block"><div class="tag">National</div><h3>National headline</h3><p>What the country is doing, and what it means for the Urban Core.</p></div>
+    <div class="card block"><div class="tag">Community</div><h3>Calendar &amp; spotlights</h3><p>Community calendar, business spotlights, and the hot-topics column.</p></div>
+    <div class="card block"><div class="tag">Sports</div><h3>Local sports headline</h3><p>Scores and stories the big outlets skip.</p></div>
+    <div class="card block"><div class="tag">Obituaries</div><h3>Remembering our own</h3><p>Obituaries and memorials, handled with care.</p></div>
+    <div class="card block ad"><div class="tag">Advertise</div><h3>Your business here</h3><p>Print + web + radio bundles. This space sells the paper that gives itself away.</p></div>
+  </div>
+
+  <p class="disclosure">Publisher disclosure: Blueback World News is published by Howard Rice, a candidate for
+  3rd District In-District and a City of Kansas City employee. · bluebackworldnews.com</p>
+</section>
+<p class="note">Issue 0 sample sketch — placeholder headlines, not a published edition. Masthead Variant A (locked),
+Blueback Radio palette, Next Page KC format blocks (utility row, sections, top story, section blocks, obituaries,
+pickup/advertise) in a sleek/VIP layout with Listen/Watch in the rail. Print free to start.</p>
+</div>
+</body>
+</html>
