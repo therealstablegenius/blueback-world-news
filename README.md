@@ -40,6 +40,15 @@ syndication slots are marked until Black press agreements are signed.
 - **Mar–Apr 2027:** steady weekly; then expand pages, distribution, mail subscriptions
 - **Spring 2027:** multi-tenant newsroom-in-a-box for pilot papers
 
+## Live links
+
+- Blueback Radio: https://bluebackradio.com
+- Developer portfolio: https://therealhowardrice.cricket
+- ELI V53 Workstation: https://eliworkstation.com
+- Howard Rice for 3rd District: https://howardricefor3rd.com
+- AFROLEDGER Nucleus (Base Sepolia rehearsal): https://nucleus.afroledger.org
+- KC Fireworks Guide: https://kc-fireworks-guide.pages.dev
+
 ## The suite
 
 ELI V53 creates · Blueback Broadcast broadcasts · Blueback World News publishes.
