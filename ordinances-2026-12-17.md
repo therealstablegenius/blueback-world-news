@@ -1,56 +1,34 @@
-# KCMO Council — Thursday, December 17, 2026, 2:00 PM, Council Chambers
-Source: City Clerk legislation search, "On agenda: 12/17/2026", checked
-2026-12-16 ~12:50 PM. Final agenda not yet published; scheduled list may
-change. 29 items: 24 ordinances, 5 resolutions.
+# KCMO Council — Thu Dec. 17, 2026, 2:00 PM, Council Chambers (+Zoom)
+Checked 2026-12-16 against Clerk legislation search: 28 items.
+Final agenda packet not yet posted; list can change.
 
-## Resolutions (honors)
-- 261060 Chiefs Day — Dec. 14 declared Kansas City Chiefs Day.
-- 261061 Park Hill / Park Hill South state champion wrestlers honored.
-- 261062 KC Current Day — Dec. 19 declared Kansas City Current Day.
-- 261051 Scott Wagner recognized for service to Kansas City.
-- 260984 Comprehensive Plan implementation plan — city manager to report
-  back within 180 days. (Debate)
+- 261060 Health trust advisor — Hires IMA to advise the city's healthcare trust through 2032, renewals possible. Debate.
+- 261057 Reentry services $600k — More money for helping people coming home from incarceration; total $2.4M. Debate.
+- 261055 Downtown East MODESA — Creates a state tax-incentive development area downtown east. Debate.
+- 261054 Downtown Sports District MODESA — Stadium districts plan + blight findings + first projects, CPKC/Royals areas. Debate.
+- 261032 Blue Envelope (resolution) — Voluntary program so drivers with disabilities can share info safely at traffic stops. Debate.
+- 261046 Aixois Bistro settlement $452k — City settles a business-loss claim. Consent.
+- 261045 Water chlorine instruments $591k — Equipment service to keep drinking water disinfected right. Debate.
+- 261043 2024 building codes — Adopts newer international building codes with KC amendments. Debate.
+- 261048 Utility/golf vehicles — Extends vehicle contracts past $1M through 2030. Debate.
+- 261044 Columbus Park plat — 18 residential lots + tracts near E. 5th & Harrison. Consent.
+- 261042 Jail healthcare contract — Corrections healthcare, over $400k, renewals possible. Debate.
+- 261051 Sports field + homes rezoning — 115 acres near NE 108th: sports field and a home. Debate.
+- 261049 Alley vacation downtown — Gives up a small public alley near 8th/9th & Cherry/Locust. Debate.
+- 261041 MCI engineering design $7.89M — More airport design money; total $13.89M. Debate.
+- 261040 Airport facilities design $2M — Third amendment; total $4M. Debate.
+- 261038 Data center rezoning, NW 112th — Lets an existing data center stay, 22.5 acres. No committee recommendation. Debate.
+- 261036 KCI plan change (resolution) — Land-use map change for that same data-center area. Debate.
+- 261035 Vine & 21st housing rezoning — Small lot by Vine rezoned for homes. Debate.
+- 261050 Ward Parkway hotel rezoning — 401 Ward Parkway hotel zoning fix. Debate.
+- 261034 Midtown/Plaza plan (resolution) — Map change matching the Ward Parkway hotel. Debate.
+- 261037 E. 25th St rezoning — 3.2 acres near Holmes/Gillham to residential. Debate.
+- 261039 Airport fuel contract — 100 low-lead fuel at KC Airport, over $1M. Debate.
+- 261033 Convention Center Coca-Cola deal — Beverage sponsorship $57k/yr + signing bonus. Consent.
+- 261047 Convention Center restrooms $2.24M — Restroom upgrades construction. Debate.
+- 261024 GO Bonds $48.8M + City Hall energy — Borrowed project money; $25.1M Schneider energy upgrades at City Hall. Debate.
+- 261025 Engineering on-call renewal — McClure Engineering, over $400k threshold. Debate.
+- 260996 Digital accessibility (resolution) — Citywide ADA digital-access plan + report to council.
+- 260984 Traffic regulations — Routine Chapter 70 traffic rule updates. Debate.
 
-## Ordinances — debate items (watch these)
-- 261032 DATA CENTERS — new zoning use, special-use permit districts,
-  supplemental rules, public webpage on water/energy use. (Debate)
-- 261046 18th & Vine Parking Garage — $15M construction contract, MegaKC.
-  (Debate)
-- 261041 KCATA transit funding — up to $38M agreement. (Debate)
-- 261025 KCPD overtime — $2.5M from General Fund. (Debate)
-- 261024 GO Bond Series 2027A — $48.8M project fund; $25.1M Schneider
-  Electric City Hall energy upgrades (total $35.9M).
-- 261057 Regional Housing Partnership — $1.2M grant to MARC pilot;
-  repeals prior ordinance. (Debate)
-- 261054 Martin City / 135th St — $6.8M MoDOT cooperative agreement. (Debate)
-- 261048 Street resurfacing — +$3M Superior Bowen, total $28.5M. (Debate)
-- 260996 Mixed-use development plan, 5.2 acres, N. Oak & NE 72nd. (Debate)
-
-## Ordinances — consent (routine contracts)
-- 261055 East Bottoms Park design Phase 2 — $380k Vireo.
-- 261050 Health emergency preparedness grant — $25k accepted.
-- 261044 Final plat, Town of Kansas, E. 3rd & Grand.
-- 261047 Southwest Airlines KCI leased space amendment.
-- 261049 Bridge rehab — +$1.5M Shaw Construction, total $12.5M.
-- 261033 CentralSquare software support — +$1.2M, total $5.2M.
-- 261042 Water Treatment Plant design — +$500k Burns & McDonnell.
-- 261043 Well rehabilitation — $800k Layne Christensen.
-- 261040 Swope Park Pool construction — +$2M MegaKC, total $12M.
-- 261039 Northland Community Center design — $450k Hoefer Welker.
-- 261038 Homeless services — +$300k ReStart, total $1.3M.
-- 261037 KC Film Office — +$50k, total $1.175M.
-- 261036 Janitorial services — +$600k ABM, total $3.6M.
-- 261034 Benefits consulting — +$200k Lockton, total $800k.
-- 261035 Software licenses — +$400k SHI, total $1.9M.
-
-Note: the stadium MODESA district reported for a Thursday vote does not
-appear in this scheduled list as checked — verify on final agenda.
-
-## Correction / update 2026-12-16 1:11 PM check
-Final agenda still not viewable on Clerk calendar; legislation search
-returns 28 items. MODESA stadium items ARE on the list: 261054 Downtown
-Sports District Development Area/Plan (CPKC + planned Royals, incl.
-26th & Gillham) and 261055 Downtown East MODESA — both debate. Added:
-261045 Visit KC $3M. Honors 261061/261062 no longer in search results.
-Earlier titles for 261054/261055 in this file were wrong; this note
-supersedes them.
+Correction: earlier versions of this file carried mismatched titles for several file numbers; this list supersedes them.

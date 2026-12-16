@@ -38,7 +38,7 @@ table{width:100%;border-collapse:collapse;font:14px Arial}td,th{padding:9px;bord
 </header>
 <main>
 <div class="card" id="breaking" style="border-color:var(--accent)"><div class="tag">Breaking — Verified Updates</div>
-<p id="breakingText"><b>City Council Thu Dec. 17, 2 PM:</b> data-center zoning, 18th & Vine garage, KCATA funding, KCPD overtime on the scheduled list. Docket checked Dec. 16: stadium MODESA items 261054/261055 ARE on tomorrow's list. Nothing unverified runs in this box.</p></div>
+<p id="breakingText"><b>City Council Thu Dec. 17, 2 PM:</b> stadium MODESA districts, Blue Envelope, building codes, data-center rezoning, $48.8M bonds — 28 items checked against the Clerk Dec. 16. Nothing unverified runs in this box.</p></div>
 <section class="grid"><div id="stories"></div>
 <aside>
 <div class="card"><div class="tag">Listen / Watch</div><h3>Blueback Radio</h3><p>Weekly segment previewing each issue.</p><a class="btn" href="https://bluebackradio.com">▶ Listen live</a></div>
@@ -58,7 +58,7 @@ table{width:100%;border-collapse:collapse;font:14px Arial}td,th{padding:9px;bord
 </aside></section>
 
 <section class="card" id="civic"><div class="tag">Civic Record</div><h2>Tomorrow at City Hall — Thu Dec. 17, 2:00 PM</h2>
-<p>Checked Dec. 16 against the Clerk's legislation search: 28 items. Stadium MODESA is on the list (261054/261055); Visit KC $3M added (261045).</p>
+<p>Checked Dec. 16 against the Clerk's legislation search: 28 items, every one below in layman's terms. Final agenda packet still not posted; list can change.</p>
 <div class="grid"><div>
 <h3>What is an ordinance?</h3><p>An ordinance is a law. When council passes one, it can spend money, sign contracts, change zoning, set rules, or sell city property. It usually goes committee first, then full council. If it touches your wallet or your block, it is probably an ordinance.</p>
 <h3>What is a resolution?</h3><p>A resolution is council speaking or directing — honoring somebody, declaring a day, or telling the city manager to go study something and report back. It matters, but it is not the same weight as a law.</p></div><div>
@@ -66,9 +66,9 @@ table{width:100%;border-collapse:collapse;font:14px Arial}td,th{padding:9px;bord
 <h3>Consent vs. debate</h3><p><b>Consent</b> items are bundled and passed together because nobody flagged a fight. <b>Debate</b> items get argued in the open. When I tell you to watch an item, it is almost always a debate item — or a consent item somebody should have pulled.</p></div></div>
 <h3>Meeting times — Thursday, Dec. 17, 2026</h3>
 <table><tr><th>Meeting</th><th>Time</th><th>Where</th></tr>
-<tr><td>Business session</td><td>Morning (verify on Clerk calendar)</td><td>City Hall</td></tr>
+<tr><td>Business session</td><td>None listed this week</td><td>—</td></tr>
 <tr><td>City Council legislative session</td><td><b>2:00 PM</b></td><td>Council Chambers, City Hall + Zoom</td></tr>
-<tr><td>Committees</td><td>Tuesdays (Finance/Public Safety, Neighborhoods, Transportation)</td><td>26th floor, Council Chamber</td></tr></table>
+<tr><td>Finance / Public Safety</td><td>Tue 9:00 AM</td><td>26th floor, Council Chamber</td></tr><tr><td>Neighborhoods & Development</td><td>Tue 1:30 PM</td><td>26th floor, Council Chamber</td></tr><tr><td>Transportation / Infrastructure</td><td>Wed 9:30 AM</td><td>26th floor, Council Chamber</td></tr></table>
 <p class="src">Times verify on the Clerk calendar before you go — dockets move, and I would rather correct a time than send a neighbor to a locked door.</p>
 <h3>Every item, in layman's terms</h3>
 <table><tr><th>File</th><th>Item</th><th>What it means for you</th></tr><tbody id="ordBody"></tbody></table></section>
@@ -101,7 +101,7 @@ table{width:100%;border-collapse:collapse;font:14px Arial}td,th{padding:9px;bord
 <section class="card" id="tracker"><div class="tag">Development Tracker</div><h2>What's being built, rezoned, opened, closed</h2>
 <table><tr><th>Project</th><th>Where</th><th>Status</th></tr>
 <tr><td>86-parcel surplus list</td><td>Citywide / East Side</td><td>Inventory named; sales need council votes; January discussion.</td></tr>
-<tr><td>18th & Vine garage</td><td>18th & Vine</td><td>$15M contract before council Dec. 17.</td></tr>
+<tr><td>Vine & 21st housing</td><td>Vine Street</td><td>Rezoning before council Dec. 17 (261035).</td></tr>
 <tr><td>Revive the Vine</td><td>18th & Vine</td><td>$400M+ reinvestment; CID petition authorized.</td></tr>
 <tr><td>Stadium MODESA zone</td><td>26th & Gillham</td><td>On Dec. 17 docket: 261054/261055 MODESA, debate.</td></tr>
 <tr><td>Data centers</td><td>Citywide</td><td>New zoning rules before council Dec. 17.</td></tr></table></section>
@@ -194,16 +194,7 @@ edForm.onsubmit=e=>{e.preventDefault();save('bwn-editorials',{name:edName.value,
 edMail.onclick=()=>{const sub=encodeURIComponent('Editorial: '+(edTitle.value||'Untitled'));const body=encodeURIComponent(edBody.value+'\n\n— '+edName.value+'\n'+edHood.value+'\n'+edEmail.value);location.href='mailto:?subject='+sub+'&body='+body};
 /* WEEKLY ORDINANCES — the only part that changes each week.
    Explainer, meeting times, and layout above stay put. */
-const WEEKLY_ORDINANCES=[
- ["261032","Data centers","New zoning rules for data centers; special permits; public page on water and energy use. Debate."],
- ["261054","Downtown Sports District (MODESA)","Stadium tax district + plan around CPKC and planned Royals stadium, incl. 26th & Gillham. Debate."],
- ["261055","Downtown East (MODESA)","Second stadium-area tax district designation. Debate."],
- ["261046","18th & Vine garage","$15M to build the parking garage. Debate."],
- ["261041","KCATA transit","Up to $38M to keep buses running. Debate."],
- ["261025","KCPD overtime","$2.5M extra for police overtime. Debate."],
- ["261024","GO Bonds 2027A","$48.8M borrowed for projects incl. City Hall energy upgrades."],
- ["261045","Visit KC","$3M tourism money. Consent."],
-];
+const WEEKLY_ORDINANCES=[["261060", "Health trust advisor", "Hires IMA to advise the city's healthcare trust through 2032, renewals possible. Debate."], ["261057", "Reentry services $600k", "More money for helping people coming home from incarceration; total $2.4M. Debate."], ["261055", "Downtown East MODESA", "Creates a state tax-incentive development area downtown east. Debate."], ["261054", "Downtown Sports District MODESA", "Stadium districts plan + blight findings + first projects, CPKC/Royals areas. Debate."], ["261032", "Blue Envelope (resolution)", "Voluntary program so drivers with disabilities can share info safely at traffic stops. Debate."], ["261046", "Aixois Bistro settlement $452k", "City settles a business-loss claim. Consent."], ["261045", "Water chlorine instruments $591k", "Equipment service to keep drinking water disinfected right. Debate."], ["261043", "2024 building codes", "Adopts newer international building codes with KC amendments. Debate."], ["261048", "Utility/golf vehicles", "Extends vehicle contracts past $1M through 2030. Debate."], ["261044", "Columbus Park plat", "18 residential lots + tracts near E. 5th & Harrison. Consent."], ["261042", "Jail healthcare contract", "Corrections healthcare, over $400k, renewals possible. Debate."], ["261051", "Sports field + homes rezoning", "115 acres near NE 108th: sports field and a home. Debate."], ["261049", "Alley vacation downtown", "Gives up a small public alley near 8th/9th & Cherry/Locust. Debate."], ["261041", "MCI engineering design $7.89M", "More airport design money; total $13.89M. Debate."], ["261040", "Airport facilities design $2M", "Third amendment; total $4M. Debate."], ["261038", "Data center rezoning, NW 112th", "Lets an existing data center stay, 22.5 acres. No committee recommendation. Debate."], ["261036", "KCI plan change (resolution)", "Land-use map change for that same data-center area. Debate."], ["261035", "Vine & 21st housing rezoning", "Small lot by Vine rezoned for homes. Debate."], ["261050", "Ward Parkway hotel rezoning", "401 Ward Parkway hotel zoning fix. Debate."], ["261034", "Midtown/Plaza plan (resolution)", "Map change matching the Ward Parkway hotel. Debate."], ["261037", "E. 25th St rezoning", "3.2 acres near Holmes/Gillham to residential. Debate."], ["261039", "Airport fuel contract", "100 low-lead fuel at KC Airport, over $1M. Debate."], ["261033", "Convention Center Coca-Cola deal", "Beverage sponsorship $57k/yr + signing bonus. Consent."], ["261047", "Convention Center restrooms $2.24M", "Restroom upgrades construction. Debate."], ["261024", "GO Bonds $48.8M + City Hall energy", "Borrowed project money; $25.1M Schneider energy upgrades at City Hall. Debate."], ["261025", "Engineering on-call renewal", "McClure Engineering, over $400k threshold. Debate."], ["260996", "Digital accessibility (resolution)", "Citywide ADA digital-access plan + report to council."], ["260984", "Traffic regulations", "Routine Chapter 70 traffic rule updates. Debate."]];
 ordBody.innerHTML=WEEKLY_ORDINANCES.map(o=>`<tr><td>${o[0]}</td><td>${o[1]}</td><td>${o[2]}</td></tr>`).join('');
 render();
 </script></body></html>
