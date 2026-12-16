@@ -35,6 +35,11 @@ table{width:100%;border-collapse:collapse;font:14px Arial}td,th{padding:9px;bord
 <p class="mission">From Kansas City's Urban Core to the world — local, regional, national.</p>
 <input id="q" type="search" placeholder="Search stories…" aria-label="Search stories">
 </header>
+<div class="card" style="text-align:right"><div class="tag">Kansas City Now</div>
+<p id="kcClock" style="font-size:1.3rem;font-weight:800;margin:6px 0">—</p>
+<p id="kcWeather">Weather loading…</p>
+<p id="kcRoads">Roads: check MoDOT Traveler Information before you roll — <a href="https://traveler.modot.org/map/" target="_blank" rel="noopener">live KC road conditions</a> · Scout KC traffic: <a href="https://www.kcscout.net/" target="_blank" rel="noopener">kcscout.net</a></p></div>
+
 <main>
 <div class="card" id="breaking" style="border-color:var(--accent)"><div class="tag">Breaking — Verified Updates</div>
 <p id="breakingText"><b>City Council Thu Dec. 17, 2 PM:</b> stadium MODESA districts, Blue Envelope, building codes, data-center rezoning, $48.8M bonds — 28 items checked against the Clerk Dec. 16. Nothing unverified runs in this box.</p></div>
@@ -53,10 +58,6 @@ table{width:100%;border-collapse:collapse;font:14px Arial}td,th{padding:9px;bord
 <p>I have been handling bluebacks for years, during my time at City Hall, where the paper lives. That is what this paper is named for. Not a fish. The backing on the record itself — brought out of the clerk's office and put on the corner, so the people who live under those ordinances can read them in plain language.</p>
 <p><b>Blueback World News: the record, opened.</b> Every ordinance, every resolution, every vote — in layman's terms, every week. Policies, not personalities. Receipts, not rumors.</p></section><section class="grid"><div id="stories"></div>
 <aside>
-<div class="card"><div class="tag">Kansas City Now</div>
-<p id="kcClock" style="font-size:1.3rem;font-weight:800;margin:6px 0">—</p>
-<p id="kcWeather">Weather loading…</p>
-<p id="kcRoads">Roads: check MoDOT Traveler Information before you roll — <a href="https://traveler.modot.org/map/" target="_blank" rel="noopener">live KC road conditions</a> · Scout KC traffic: <a href="https://www.kcscout.net/" target="_blank" rel="noopener">kcscout.net</a></p></div>
 <div class="card"><div class="tag">Listen / Watch</div><h3>Blueback Radio</h3><p>Weekly segment previewing the paper.</p><a class="btn" href="https://bluebackradio.com">▶ Listen live</a></div>
 <div class="card"><div class="tag">E-Edition</div><h3>This Week's Paper</h3><p>16-page tabloid, page by page.</p><a class="btn ghost" href="issue-0-print.html">Open e-edition</a></div>
 <div class="card"><div class="tag">Newsletter</div><h3>Thursday morning</h3><form id="news"><label>Email<input required type="email" id="newsEmail" placeholder="you@example.com"></label><button class="btn">Sign up</button><p class="src" id="newsMsg"></p></form></div>
