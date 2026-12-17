@@ -47,15 +47,39 @@ input[type=url],input[type=search]{width:100%;padding:10px;border-radius:10px;bo
 kbd{background:#0d1626;border:1px solid var(--line);border-radius:5px;padding:1px 6px;font:11px Arial}
 #stats{font:11px monospace;color:var(--muted);white-space:pre-wrap;margin:0}
 .tabs{display:none}
+#btnControlsToggle{display:none}
 @media(max-width:820px){
- main{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);padding:8px;gap:8px}
- .stage{flex:0 0 auto;aspect-ratio:16/9}
+ html,body{height:auto;overflow-x:hidden}
+ body{min-height:100dvh;overflow-y:auto}
+ #menuBtn{position:sticky;top:0;z-index:20}
+ #topbar.open{flex-wrap:wrap;overflow-x:hidden;overflow-y:auto;max-height:48dvh;padding:8px}
+ #topbar.open a{flex:1 1 42%;text-align:center;padding:11px 6px;min-height:44px;display:flex;align-items:center;justify-content:center}
+ main{display:flex;flex-direction:column;padding:8px;gap:8px;min-height:0}
+ .left{gap:7px;min-width:0}
+ .brand{gap:6px 10px}
+ .brand h1{font-size:27px}
  .brand .mission{display:none}
- .rail{min-height:0}
- .tabs{display:flex;gap:6px;flex:0 0 auto}
- .tabs button{flex:1}
- .card{display:none;flex:1}
+ #clock{font-size:11.5px;margin-left:0;text-align:left}
+ .stage{flex:0 0 auto;aspect-ratio:16/9;width:100%}
+ .nowrow{gap:6px;font-size:14px}
+ #nowTitle{min-width:0;overflow-wrap:anywhere}
+ .controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+ .controls button,.controls select{min-height:46px;padding:8px 4px;font-size:12.5px;min-width:0}
+ .controls input[type=range]{width:100%;min-width:0;align-self:center}
+ .controls:not(.expanded) .secondary{display:none!important}
+ #btnControlsToggle{display:block;width:100%;min-height:44px}
+ .kbdhints{display:none}
+ .rail{min-height:0;gap:8px}
+ .tabs{display:flex;gap:6px;position:sticky;bottom:0;z-index:15;background:var(--bg);padding:6px 0 calc(6px + env(safe-area-inset-bottom))}
+ .tabs button{flex:1;min-height:48px;font-size:14px}
+ .card{display:none;overflow:visible}
  .card.show{display:block}
+ .chan{min-height:52px}
+ input[type=url],input[type=search]{font-size:16px}
+}
+@media(max-width:380px){
+ .controls{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .brand h1{font-size:24px}
 }
 </style><style>@media(max-width:760px){#topbar{display:none!important}#topbar.open{display:flex!important}#menuBtn{display:block!important}}</style><!-- HRM-META --><meta name="description" content="Blueback TV player — civic record, news and Howard Rice Media programming."><meta name="theme-color" content="#0a101d"><link rel="icon" type="image/png" href="https://bluebackworldnews.com/hrm-logo.png"><link rel="apple-touch-icon" href="https://bluebackworldnews.com/hrm-logo.png"><meta property="og:type" content="website"><meta property="og:site_name" content="Blueback World News — Howard Rice Media"><meta property="og:title" content="Blueback TV"><meta property="og:description" content="Blueback TV player — civic record, news and Howard Rice Media programming."><meta property="og:url" content="https://bluebackworldnews.com/blueback-tv"><meta property="og:image" content="https://bluebackworldnews.com/hrm-logo.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Blueback TV"><meta name="twitter:description" content="Blueback TV player — civic record, news and Howard Rice Media programming."><meta name="twitter:image" content="https://bluebackworldnews.com/hrm-logo.png"><!-- /HRM-META --></head><body>
 <button id="menuBtn" onclick="document.getElementById('topbar').classList.toggle('open')" style="display:none;width:100%;padding:12px;background:#101b2e;color:#83baff;border:0;border-bottom:2px solid #83baff;font:700 16px Arial">☰ Sections</button><nav id="topbar">
@@ -73,22 +97,23 @@ kbd{background:#0d1626;border:1px solid var(--line);border-radius:5px;padding:1p
 <p class="src" id="slateSub">Pick a channel. “Stream pending” channels light up when their feed connects — no fake signal, ever.</p></div>
 </div>
 <div class="nowrow"><span id="nowBadge"></span><b id="nowTitle">No channel selected</b><span class="tierbadge" id="tierBadge">Tier 3 · Offline slate</span><span class="src" id="syncNote"></span></div>
-<div class="controls">
+<div class="controls" id="controls">
 <button id="btnPlay" title="Play/Pause (Space)">▶ Play</button>
-<button id="btnBack" title="Back 10s (←)">⏪ 10s</button>
-<button id="btnFwd" title="Forward 10s (→)">10s ⏩</button>
+<button class="secondary" id="btnBack" title="Back 10s (←)">⏪ 10s</button>
+<button class="secondary" id="btnFwd" title="Forward 10s (→)">10s ⏩</button>
 <button id="btnLive" title="Live edge (L)">● Live</button>
-<button id="btnMute" title="Mute (M)">🔊</button>
-<input type="range" id="vol" min="0" max="100" value="80" aria-label="Volume">
-<select id="ccLang" aria-label="Caption language"><option value="">CC off</option><option value="en">English</option><option value="es">Español</option></select>
-<button id="btnClip" title="Copy clip link, last 60s">✂ Clip 60s</button>
-<button id="btnPiP" title="Picture in picture (P)">PiP</button>
+<button class="secondary" id="btnMute" title="Mute (M)">🔊</button>
+<input class="secondary" type="range" id="vol" min="0" max="100" value="80" aria-label="Volume">
+<select class="secondary" id="ccLang" aria-label="Caption language"><option value="">CC off</option><option value="en">English</option><option value="es">Español</option></select>
+<button class="secondary" id="btnClip" title="Copy clip link, last 60s">✂ Clip 60s</button>
+<button class="secondary" id="btnPiP" title="Picture in picture (P)">PiP</button>
 <button id="btnFull" title="Fullscreen (F)">⛶</button>
-<button id="btnStats" title="Stats (S)">Stats</button>
-<span id="qualityRow"></span>
+<button class="secondary" id="btnStats" title="Stats (S)">Stats</button>
+<span class="secondary" id="qualityRow"></span>
 </div>
+<button id="btnControlsToggle" aria-expanded="false" aria-controls="controls">▾ More controls</button>
 <p id="stats" style="display:none"></p>
-<p class="src" style="margin:0"><kbd>Space</kbd> play <kbd>←→</kbd> seek <kbd>↑↓</kbd> volume <kbd>M</kbd> mute <kbd>F</kbd> full <kbd>P</kbd> PiP <kbd>L</kbd> live <kbd>1–9</kbd> channels</p>
+<p class="src kbdhints" style="margin:0"><kbd>Space</kbd> play <kbd>←→</kbd> seek <kbd>↑↓</kbd> volume <kbd>M</kbd> mute <kbd>F</kbd> full <kbd>P</kbd> PiP <kbd>L</kbd> live <kbd>1–9</kbd> channels</p>
 </div>
 <div class="rail">
 <div class="tabs"><button data-tab="guide" class="on">Guide</button><button data-tab="agenda">Agenda</button><button data-tab="more">More</button></div>
@@ -120,7 +145,7 @@ Planned server pieces, <b>not live yet</b>: chamber SRT/RTMP ingest, edge manife
 /* Config hooks: fill endpoints when server pieces go live. Empty = honestly off. */
 const BLUEBACK_TV_CONFIG={playoutStateUrl:"",scheduleApiUrl:"",asrCaptionsUrl:"",qoeBeaconUrl:"",ingestStatusUrl:""};
 const CHANNELS=[
- {n:1,name:"Blueback Main",desc:"Howard's picks · back-to-back loop · Kansas City Confidential + 2 more · LIVE",url:"https://www.youtube.com/watch?v=DZ8iORm4bOs&playlist=DZ8iORm4bOs,D3kGIiRRE-s,61nbSaU7ufc"},
+ {n:1,name:"Blueback Main",desc:"Howard's picks · back-to-back loop · Kansas City Bomber + Kansas City Confidential (1952) · LIVE",url:"https://www.youtube.com/watch?v=D3kGIiRRE-s&playlist=D3kGIiRRE-s,61nbSaU7ufc"},
  {n:2,name:"Blueback Radio TV",desc:"Radio on camera — no 24/7 stream URL yet",url:""},
  {n:3,name:"Civic Record TV",desc:"Tuesday committees, Thursday council explained",url:""},
  {n:4,name:"SomethingGood KC",desc:"My Gifted Hands Catering on screen",url:""},
@@ -139,9 +164,9 @@ const CHANNELS=[
  {n:21,name:"Straight Talk with the Mayor #103 — Oct 14, 2008",desc:"Kansas City Granicus archive \u00b7 view 35",url:"https://archive-video.granicus.com/kansascity/kansascity_592b716b-0e6a-4e47-bd60-89c4a2c1ce3e.mp4"},
  {n:22,name:"Youth Beat: Political Issues — Oct 7, 2008",desc:"Kansas City Granicus archive \u00b7 view 21",url:"https://archive-video.granicus.com/kansascity/kansascity_7ba55166-ad32-4051-bb13-01ecaed40540.mp4"},
  {n:23,name:"Youth Beat: Summer Activities — Jun 26, 2008",desc:"Kansas City Granicus archive \u00b7 view 21",url:"https://archive-video.granicus.com/kansascity/kansascity_e5364c3b-442e-43e3-b8d8-9ed4d58254a3.mp4"},
- {n:24,name:"Kansas City Confidential",desc:"Howard's pick · Blueback Main rotation",url:"https://www.youtube.com/watch?v=DZ8iORm4bOs"},
- {n:25,name:"Howard's Pick 2",desc:"Howard's pick · Blueback Main rotation",url:"https://www.youtube.com/watch?v=D3kGIiRRE-s"},
- {n:26,name:"Howard's Pick 3",desc:"Howard's pick · Blueback Main rotation",url:"https://www.youtube.com/watch?v=61nbSaU7ufc"}
+ {n:24,name:"Kansas City Bomber",desc:"Howard's pick · Blueback Main rotation",url:"https://www.youtube.com/watch?v=D3kGIiRRE-s"},
+ {n:25,name:"Kansas City Confidential (1952)",desc:"Howard's pick · Blueback Main rotation",url:"https://www.youtube.com/watch?v=61nbSaU7ufc"},
+ {n:26,name:"Kansas City Confidential — YouTube Movies",desc:"Age-restricted on YouTube (18+, sign-in) · not in Main loop · watch on YouTube",url:"https://www.youtube.com/watch?v=DZ8iORm4bOs"}
 ];
 const EPG=[["6:00 AM","Morning Record","Main"],["9:00 AM","Tuesday Committees","Civic"],["12:00 PM","Midday Kansas City","Main"],["2:00 PM","Thursday Council (observe)","Civic"],["5:00 PM","SomethingGood Kitchen","SGKC"],["6:00 PM","Evening News","Main"],["7:00 PM","Youth & Schools","Youth"],["8:00 PM","Radio TV Live","Radio"],["10:00 PM","Dreamcatchers","Dream"],["11:00 PM","Late Record","Main"]];
 try{(JSON.parse(localStorage.getItem('bwn-tv-queue-additions')||'[]')).forEach(v=>CHANNELS.push({n:CHANNELS.length+1,name:v.name,desc:(v.desc||'Added by Howard Rice')+' · manual queue (this device)',url:v.url}))}catch(e){}
@@ -259,6 +284,7 @@ document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(document
 /* Deep link: #clip=start-end&ch=n */
 (function(){const m=location.hash.match(/clip=(\d+)-(\d+)/);const ch=location.hash.match(/ch=(\d)/);
  if(ch)tune(+ch[1]);if(m&&activeDeck==='A')deckA.currentTime=+m[1];})();
+$('btnControlsToggle').onclick=()=>{const c=$('controls'),open=c.classList.toggle('expanded');$('btnControlsToggle').setAttribute('aria-expanded',open);$('btnControlsToggle').textContent=open?'▴ Fewer controls':'▾ More controls';};
 renderChannels('');renderEPG();setInterval(renderEPG,60000);Failover.set(3,'');
 </script>
 <script>window.addEventListener("load",()=>setTimeout(()=>{try{tune(1)}catch(e){}},600));</script></body></html>
