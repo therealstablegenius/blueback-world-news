@@ -120,7 +120,7 @@ Planned server pieces, <b>not live yet</b>: chamber SRT/RTMP ingest, edge manife
 /* Config hooks: fill endpoints when server pieces go live. Empty = honestly off. */
 const BLUEBACK_TV_CONFIG={playoutStateUrl:"",scheduleApiUrl:"",asrCaptionsUrl:"",qoeBeaconUrl:"",ingestStatusUrl:""};
 const CHANNELS=[
- {n:1,name:"Blueback Main",desc:"Howard's picks rotation · Kansas City Confidential + 2 more · LIVE",url:"https://www.youtube.com/watch?v=DZ8iORm4bOs&playlist=D3kGIiRRE-s,61nbSaU7ufc"},
+ {n:1,name:"Blueback Main",desc:"Howard's picks · back-to-back loop · Kansas City Confidential + 2 more · LIVE",url:"https://www.youtube.com/watch?v=DZ8iORm4bOs&playlist=DZ8iORm4bOs,D3kGIiRRE-s,61nbSaU7ufc"},
  {n:2,name:"Blueback Radio TV",desc:"Radio on camera — no 24/7 stream URL yet",url:""},
  {n:3,name:"Civic Record TV",desc:"Tuesday committees, Thursday council explained",url:""},
  {n:4,name:"SomethingGood KC",desc:"My Gifted Hands Catering on screen",url:""},
@@ -191,7 +191,7 @@ function playUrl(url,title,sub){
  $('nowBadge').innerHTML='<span class="livebadge">LIVE</span>';$('nowTitle').textContent=title;
  Failover.set(1);qoe('play',{title});
  if(id){stopHls();deckA.pause();
-  const pl=(url.match(/[?&]playlist=([\w,-]+)/)||[])[1];deckB.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&modestbranding=1'+(pl?'&playlist='+pl+'&loop=1':'');
+  const pl=(url.match(/[?&]playlist=([\w,-]+)/)||[])[1];deckB.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1'+(pl?'&playlist='+pl+'&loop=1':'');
   setTimeout(()=>crossfade('B'),50);}
  else{deckB.removeAttribute('src');crossfade('A');
   if(/\.m3u8($|\?)/.test(url)&&window.Hls&&Hls.isSupported()){
