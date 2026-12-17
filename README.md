@@ -54,3 +54,9 @@ Shared accounts, billing, storage, and backbone under Howard Rice Media.
 
 ## Hosting (2026-12-16)
 bluebackworldnews.com + www serve from Cloudflare Worker `blueback-world-news-worker` (static assets, worker-level Access bypass). Pages project `blueback-world-news` kept as fallback at blueback-world-news.pages.dev; GitHub pushes auto-deploy Pages only — redeploy Worker with `python3 deploy-worker.py` after content changes.
+
+## Security (2026-12-17)
+- The Worker (`deploy-worker.py`) redirects any http:// request to https:// and adds security headers to every response: HSTS, nosniff, SAMEORIGIN framing, referrer policy, permissions policy. `/admin` also gets `noindex` and `no-store`.
+- `_headers` applies the same headers to the Pages fallback (blueback-world-news.pages.dev).
+- The admin passcode is a convenience gate only. Real protection for `/admin*` is a Cloudflare Access application on that path.
+- Cloudflare dashboard → SSL/TLS: Full (strict), Always Use HTTPS, Automatic HTTPS Rewrites, minimum TLS 1.2.
