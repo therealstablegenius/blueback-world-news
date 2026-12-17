@@ -120,7 +120,7 @@ Planned server pieces, <b>not live yet</b>: chamber SRT/RTMP ingest, edge manife
 /* Config hooks: fill endpoints when server pieces go live. Empty = honestly off. */
 const BLUEBACK_TV_CONFIG={playoutStateUrl:"",scheduleApiUrl:"",asrCaptionsUrl:"",qoeBeaconUrl:"",ingestStatusUrl:""};
 const CHANNELS=[
- {n:1,name:"Blueback Main",desc:"Flagship news, council, community — DEMO feed until launch",url:"https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8"},
+ {n:1,name:"Blueback Main",desc:"Howard's picks rotation · Kansas City Confidential + 2 more · LIVE",url:"https://www.youtube.com/watch?v=DZ8iORm4bOs&playlist=D3kGIiRRE-s,61nbSaU7ufc"},
  {n:2,name:"Blueback Radio TV",desc:"Radio on camera — no 24/7 stream URL yet",url:""},
  {n:3,name:"Civic Record TV",desc:"Tuesday committees, Thursday council explained",url:""},
  {n:4,name:"SomethingGood KC",desc:"My Gifted Hands Catering on screen",url:""},
@@ -138,7 +138,10 @@ const CHANNELS=[
  {n:20,name:"Straight Talk with the Mayor #104 — Jan 26, 2009",desc:"Kansas City Granicus archive \u00b7 view 35",url:"https://archive-video.granicus.com/kansascity/kansascity_7d1da29b-df90-4afc-bc51-8bc4b9c8a400.mp4"},
  {n:21,name:"Straight Talk with the Mayor #103 — Oct 14, 2008",desc:"Kansas City Granicus archive \u00b7 view 35",url:"https://archive-video.granicus.com/kansascity/kansascity_592b716b-0e6a-4e47-bd60-89c4a2c1ce3e.mp4"},
  {n:22,name:"Youth Beat: Political Issues — Oct 7, 2008",desc:"Kansas City Granicus archive \u00b7 view 21",url:"https://archive-video.granicus.com/kansascity/kansascity_7ba55166-ad32-4051-bb13-01ecaed40540.mp4"},
- {n:23,name:"Youth Beat: Summer Activities — Jun 26, 2008",desc:"Kansas City Granicus archive \u00b7 view 21",url:"https://archive-video.granicus.com/kansascity/kansascity_e5364c3b-442e-43e3-b8d8-9ed4d58254a3.mp4"}
+ {n:23,name:"Youth Beat: Summer Activities — Jun 26, 2008",desc:"Kansas City Granicus archive \u00b7 view 21",url:"https://archive-video.granicus.com/kansascity/kansascity_e5364c3b-442e-43e3-b8d8-9ed4d58254a3.mp4"},
+ {n:24,name:"Kansas City Confidential",desc:"Howard's pick · Blueback Main rotation",url:"https://www.youtube.com/watch?v=DZ8iORm4bOs"},
+ {n:25,name:"Howard's Pick 2",desc:"Howard's pick · Blueback Main rotation",url:"https://www.youtube.com/watch?v=D3kGIiRRE-s"},
+ {n:26,name:"Howard's Pick 3",desc:"Howard's pick · Blueback Main rotation",url:"https://www.youtube.com/watch?v=61nbSaU7ufc"}
 ];
 const EPG=[["6:00 AM","Morning Record","Main"],["9:00 AM","Tuesday Committees","Civic"],["12:00 PM","Midday Kansas City","Main"],["2:00 PM","Thursday Council (observe)","Civic"],["5:00 PM","SomethingGood Kitchen","SGKC"],["6:00 PM","Evening News","Main"],["7:00 PM","Youth & Schools","Youth"],["8:00 PM","Radio TV Live","Radio"],["10:00 PM","Dreamcatchers","Dream"],["11:00 PM","Late Record","Main"]];
 try{(JSON.parse(localStorage.getItem('bwn-tv-queue-additions')||'[]')).forEach(v=>CHANNELS.push({n:CHANNELS.length+1,name:v.name,desc:(v.desc||'Added by Howard Rice')+' · manual queue (this device)',url:v.url}))}catch(e){}
@@ -181,14 +184,14 @@ function crossfade(to){deckA.classList.toggle('active',to==='A');deckB.classList
  slate.style.opacity=to==='slate'?'1':'0';slate.style.pointerEvents=to==='slate'?'auto':'none';activeDeck=to;}
 function ytId(u){const m=u.match(/(?:youtube\.com\/(?:watch\?v=|live\/|embed\/)|youtu\.be\/)([\w-]{6,})/);return m?m[1]:null;}
 function preloadNext(url){ /* T-10 style preload of the standby deck */
- const id=ytId(url||'');if(id)deckB.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=0&rel=0&modestbranding=1';}
+ const id=ytId(url||'');const pl=((url||'').match(/[?&]playlist=([\w,-]+)/)||[])[1];if(id)deckB.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=0&rel=0&modestbranding=1'+(pl?'&playlist='+pl+'&loop=1':'');}
 function stopHls(){if(hls){hls.destroy();hls=null;}$('qualityRow').innerHTML='';}
 function playUrl(url,title,sub){
  const id=ytId(url);
  $('nowBadge').innerHTML='<span class="livebadge">LIVE</span>';$('nowTitle').textContent=title;
  Failover.set(1);qoe('play',{title});
  if(id){stopHls();deckA.pause();
-  deckB.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&modestbranding=1';
+  const pl=(url.match(/[?&]playlist=([\w,-]+)/)||[])[1];deckB.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&modestbranding=1'+(pl?'&playlist='+pl+'&loop=1':'');
   setTimeout(()=>crossfade('B'),50);}
  else{deckB.removeAttribute('src');crossfade('A');
   if(/\.m3u8($|\?)/.test(url)&&window.Hls&&Hls.isSupported()){
