@@ -13,8 +13,7 @@ community, Black-owned, hyperlocal, and campus papers.
 - **Print:** free, 12–16 page tabloid, 15–30 pickup spots along Prospect, Troost, and the 3rd District corridors
 - **Editorial line:** policies, not personalities · education, not agitation · solutions, not sensationalism
 
-Publisher disclosure: Blueback World News is published by Howard Rice, a
-candidate for 3rd District In-District and a City of Kansas City employee.
+Publisher disclosure: Blueback World News is published by Howard Rice, a City of Kansas City employee. Blueback properties are independent of any political campaign.
 
 ## What's in this repo
 
@@ -45,7 +44,6 @@ syndication slots are marked until Black press agreements are signed.
 - Blueback Radio: https://bluebackradio.com
 - Developer portfolio: https://therealhowardrice.cricket
 - ELI V53 Workstation: https://eliworkstation.com
-- Howard Rice for 3rd District: https://howardricefor3rd.com
 - AFROLEDGER Nucleus (Base Sepolia rehearsal): https://nucleus.afroledger.org
 - KC Fireworks Guide PWA: https://kc-fireworks-guide.pages.dev
 
@@ -53,3 +51,6 @@ syndication slots are marked until Black press agreements are signed.
 
 ELI V53 creates · Blueback Broadcast broadcasts · Blueback World News publishes.
 Shared accounts, billing, storage, and backbone under Howard Rice Media.
+
+## Hosting (2026-12-16)
+bluebackworldnews.com + www serve from Cloudflare Worker `blueback-world-news-worker` (static assets, worker-level Access bypass). Pages project `blueback-world-news` kept as fallback at blueback-world-news.pages.dev; GitHub pushes auto-deploy Pages only — redeploy Worker with `python3 deploy-worker.py` after content changes.
