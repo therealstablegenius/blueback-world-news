@@ -5,7 +5,7 @@ from dynamic_credentials import add_surrogate_to_request, read_json_response
 ACCT = "08a6539d9f96ae1c5bbf9873f716310b"
 SCRIPT = "blueback-world-news-worker"
 SRC = os.path.expanduser("~/workspace/howard-rice-media/blueback-world-news")
-FILES = ["index.html","committees.html","high-school.html","college.html","blueback-tv.html","admin.html","creatives.html","issue-0-print.html","front-page-sketch.html","masthead-sketch.html","boom-boom-room.jpg","hrm-logo.png"]
+FILES = ["index.html","committees.html","high-school.html","college.html","blueback-tv.html","admin.html","creatives.html","issue-0-print.html","front-page-sketch.html","masthead-sketch.html","boom-boom-room.jpg","hrm-logo.png","hrm-logo-reveal.mp4"]
 
 def api(method, path, body=None, headers=None, raw=False):
     data = body if raw else (json.dumps(body).encode() if body is not None else None)
@@ -39,7 +39,7 @@ for bucket in buckets:
     parts = []
     for h in bucket:
         fname, data = contents[h]
-        ctype = "image/jpeg" if fname.endswith(".jpg") else "image/png" if fname.endswith(".png") else "text/html; charset=utf-8"
+        ctype = "image/jpeg" if fname.endswith(".jpg") else "image/png" if fname.endswith(".png") else "video/mp4" if fname.endswith(".mp4") else "text/html; charset=utf-8"
         parts.append(f"--{boundary}\r\nContent-Disposition: form-data; name=\"{h}\"; filename=\"{fname}\"\r\nContent-Type: {ctype}\r\n\r\n".encode()
                      + base64.b64encode(data) + b"\r\n")
     body = b"".join(parts) + f"--{boundary}--\r\n".encode()
@@ -58,7 +58,7 @@ for bucket in buckets:
 worker_js = b"""export default { async fetch(request, env) {
   const res = await env.ASSETS.fetch(request);
   const path = new URL(request.url).pathname;
-  if (path.endsWith('.jpg') || path.endsWith('.jpeg') || path.endsWith('.png')) { const headers=new Headers(res.headers); headers.set('Content-Type', path.endsWith('.png') ? 'image/png' : 'image/jpeg'); headers.delete('Content-Disposition'); return new Response(res.body,{status:res.status,statusText:res.statusText,headers}); }
+  if (path.endsWith('.jpg') || path.endsWith('.jpeg') || path.endsWith('.png') || path.endsWith('.mp4')) { const headers=new Headers(res.headers); headers.set('Content-Type', path.endsWith('.png') ? 'image/png' : path.endsWith('.mp4') ? 'video/mp4' : 'image/jpeg'); headers.delete('Content-Disposition'); return new Response(res.body,{status:res.status,statusText:res.statusText,headers}); }
   if (path === '/' || path.endsWith('/') || path.endsWith('.html') || !path.split('/').pop().includes('.')) {
     const headers = new Headers(res.headers);
     headers.set('Content-Type', 'text/html; charset=utf-8');
