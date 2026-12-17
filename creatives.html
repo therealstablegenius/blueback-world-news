@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Blue Room — Creatives | Blueback World News</title>
-<meta name="description" content="The Blue Room: Kansas City creatives — music, film, photo, design, fashion. Submit your work. A Howard Rice Media publication.">
+<title>The Boom Boom Room — Creatives | Blueback World News</title>
+<meta name="description" content="The Boom Boom Room: Kansas City creatives — music, film, photo, design, fashion. Submit your work. A Howard Rice Media publication.">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Verdana,Geneva,sans-serif;color:#fff;background:linear-gradient(160deg,#12002e,#001b4d 45%,#003d5c 75%,#4d0033);min-height:100vh}
 a{color:#7df9ff}
@@ -33,8 +33,8 @@ footer{text-align:center;color:#d8ecff;padding:30px 18px;border-top:1px solid #f
 .small{font-size:13px;color:#cfe8ff}
 </style></head><body>
 <button id="menuBtn" onclick="document.getElementById('topbar').classList.toggle('open')">☰ Sections</button>
-<nav id="topbar"><a href="index.html">Front Page</a><a href="creatives.html">Creatives</a><a href="high-school.html">High School</a><a href="college.html">College</a><a href="committees.html">Standing Committees</a><a href="blueback-tv.html">Blueback TV</a><a href="https://bluebackradio.com">Blueback Radio</a><a href="issue-0-print.html">E-Edition</a></nav>
-<header class="hero"><div class="kicker">Blueback World News Presents</div><h1>The Blue Room</h1><p class="tag">Creatives. Kansas City makes the culture — music, film, photo, design, fashion. This is your room. Bring your work, keep your rights, get seen under the blue light.</p></header>
+<nav id="topbar"><a href="index.html">Front Page</a><a href="creatives.html">Boom Boom Room</a><a href="high-school.html">High School</a><a href="college.html">College</a><a href="committees.html">Standing Committees</a><a href="blueback-tv.html">Blueback TV</a><a href="https://bluebackradio.com">Blueback Radio</a><a href="issue-0-print.html">E-Edition</a></nav>
+<header class="hero"><div class="kicker">Blueback World News Presents</div><h1>The Boom Boom Room</h1><img src="boom-boom-room.jpg" alt="The Boom Boom Room — saxophone and cocktail, art deco style" style="width:min(420px,88vw);border-radius:24px;border:2px solid #ff2ea6;box-shadow:0 0 45px #ff2ea666;margin:18px auto;display:block"><p class="tag">Creatives. Kansas City makes the culture — music, film, photo, design, fashion. This is your room. Bring your work, keep your rights, get seen under the blue light.</p></header>
 <main>
 <h2>Pick Your Lane</h2>
 <div class="grid">
@@ -53,7 +53,7 @@ footer{text-align:center;color:#d8ecff;padding:30px 18px;border-top:1px solid #f
 <label>Link to your work (required)<input required name="link" type="url" placeholder="https://"></label>
 <label>Your story — who you are, what you made, why it matters<textarea name="story" rows="5"></textarea></label>
 <label>Contact email<input name="email" type="email" autocomplete="email"></label>
-<button class="btn" type="submit">Enter The Blue Room</button>
+<button class="btn" type="submit">Enter The Boom Boom Room</button>
 <p class="small" id="msg">Honest label: this form saves on this device only (localStorage) — no backend inbox yet. Keep your link; featured creators are contacted before anything publishes.</p>
 </form></section>
 <section class="panel"><h2>KC Creative Calendar &amp; Resources</h2>
@@ -65,12 +65,12 @@ footer{text-align:center;color:#d8ecff;padding:30px 18px;border-top:1px solid #f
 <a href="https://bluebackradio.com" target="_blank" rel="noopener">Blueback Radio</a>
 <a href="https://eliworkstation.com" target="_blank" rel="noopener">ELI V53 Studio</a>
 </div>
-<p><b>Howard Rice Media network:</b> ELI V53 is the create-it workstation; Hidden Hands helps DJs, hosts, and artists sell the track being played at live events — only music the artist controls, everything opt-in. Blueback Radio and Blueback TV carry the sound and the picture. The Blue Room is where KC creatives get seen.</p>
+<p><b>Howard Rice Media network:</b> ELI V53 is the create-it workstation; Hidden Hands helps DJs, hosts, and artists sell the track being played at live events — only music the artist controls, everything opt-in. Blueback Radio and Blueback TV carry the sound and the picture. The Boom Boom Room is where KC creatives get seen.</p>
 </section>
 </main>
 <footer><p><b>Publisher disclosure:</b> Blueback World News is published by Howard Rice, a City of Kansas City employee. Blueback properties are independent of any political campaign.</p>
-<p>The Blue Room — Creatives · Blueback World News · From Kansas City's Urban Core to the world.</p></footer>
+<p>The Boom Boom Room — Creatives · Blueback World News · From Kansas City's Urban Core to the world.</p></footer>
 <script>
 document.querySelectorAll("#topbar a").forEach(a=>a.addEventListener("click",()=>document.getElementById("topbar").classList.remove("open")));
-document.getElementById('submitForm').addEventListener('submit',e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));const k='bwn-creatives';const a=JSON.parse(localStorage.getItem(k)||'[]');a.push({...d,at:new Date().toISOString()});localStorage.setItem(k,JSON.stringify(a));document.getElementById('msg').textContent='Saved on this device, '+d.name+'. Welcome to The Blue Room — keep creating.';e.target.reset();});
+document.getElementById('submitForm').addEventListener('submit',e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));const k='bwn-creatives';const a=JSON.parse(localStorage.getItem(k)||'[]');a.push({...d,at:new Date().toISOString()});localStorage.setItem(k,JSON.stringify(a));document.getElementById('msg').textContent='Saved on this device, '+d.name+'. Welcome to The Boom Boom Room — keep creating.';e.target.reset();});
 </script></body></html>

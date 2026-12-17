@@ -5,7 +5,7 @@ from dynamic_credentials import add_surrogate_to_request, read_json_response
 ACCT = "08a6539d9f96ae1c5bbf9873f716310b"
 SCRIPT = "blueback-world-news-worker"
 SRC = os.path.expanduser("~/workspace/howard-rice-media/blueback-world-news")
-FILES = ["index.html","committees.html","high-school.html","college.html","blueback-tv.html","admin.html","creatives.html","issue-0-print.html","front-page-sketch.html","masthead-sketch.html"]
+FILES = ["index.html","committees.html","high-school.html","college.html","blueback-tv.html","admin.html","creatives.html","issue-0-print.html","front-page-sketch.html","masthead-sketch.html","boom-boom-room.jpg"]
 
 def api(method, path, body=None, headers=None, raw=False):
     data = body if raw else (json.dumps(body).encode() if body is not None else None)
@@ -25,7 +25,7 @@ for f in FILES:
     data = open(os.path.join(SRC, f), "rb").read()
     h = hashlib.sha256(data).hexdigest()[:32]
     manifest["/" + f] = {"hash": h, "size": len(data)}
-    contents[h] = data
+    contents[h] = (f, data)
 print("manifest", json.dumps(manifest))
 
 st, resp = api("POST", f"/accounts/{ACCT}/workers/scripts/{SCRIPT}/assets-upload-session", {"manifest": manifest})
@@ -38,8 +38,10 @@ for bucket in buckets:
     boundary = "----bwn" + uuid.uuid4().hex
     parts = []
     for h in bucket:
-        parts.append(f"--{boundary}\r\nContent-Disposition: form-data; name=\"{h}\"; filename=\"{h}.html\"\r\nContent-Type: text/html; charset=utf-8\r\n\r\n".encode()
-                     + base64.b64encode(contents[h]) + b"\r\n")
+        fname, data = contents[h]
+        ctype = "image/jpeg" if fname.endswith(".jpg") else "text/html; charset=utf-8"
+        parts.append(f"--{boundary}\r\nContent-Disposition: form-data; name=\"{h}\"; filename=\"{fname}\"\r\nContent-Type: {ctype}\r\n\r\n".encode()
+                     + base64.b64encode(data) + b"\r\n")
     body = b"".join(parts) + f"--{boundary}--\r\n".encode()
     # upload endpoint authenticates with the session JWT, not the API token
     req = urllib.request.Request(f"https://api.cloudflare.com/client/v4/accounts/{ACCT}/workers/assets/upload?base64=true",
@@ -56,6 +58,7 @@ for bucket in buckets:
 worker_js = b"""export default { async fetch(request, env) {
   const res = await env.ASSETS.fetch(request);
   const path = new URL(request.url).pathname;
+  if (path.endsWith('.jpg') || path.endsWith('.jpeg')) { const headers=new Headers(res.headers); headers.set('Content-Type','image/jpeg'); headers.delete('Content-Disposition'); return new Response(res.body,{status:res.status,statusText:res.statusText,headers}); }
   if (path === '/' || path.endsWith('/') || path.endsWith('.html') || !path.split('/').pop().includes('.')) {
     const headers = new Headers(res.headers);
     headers.set('Content-Type', 'text/html; charset=utf-8');
