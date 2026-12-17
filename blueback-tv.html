@@ -57,8 +57,8 @@ kbd{background:#0d1626;border:1px solid var(--line);border-radius:5px;padding:1p
  .card{display:none;flex:1}
  .card.show{display:block}
 }
-</style></head><body>
-<nav id="topbar">
+</style><style>@media(max-width:760px){#topbar{display:none}#topbar.open{display:flex}#menuBtn{display:block!important}}</style></head><body>
+<button id="menuBtn" onclick="document.getElementById('topbar').classList.toggle('open')" style="display:none;width:100%;padding:12px;background:#101b2e;color:#83baff;border:0;border-bottom:2px solid #83baff;font:700 16px Arial">☰ Sections</button><nav id="topbar">
 <a href="index.html">Front Page</a><a href="index.html#sec-Local">Local</a><a href="index.html#sec-Regional">Regional</a><a href="index.html#sec-National">National</a><a href="index.html#sec-World">World</a><a href="index.html#sec-Music">Music</a><a href="index.html#sec-Theater">Theater</a><a href="index.html#sec-Sports">Sports</a><a href="index.html#sec-Civic">Civic</a><a href="index.html#sec-Housing">Housing</a><a href="index.html#sec-Youth">Youth</a><a href="high-school.html">High School</a><a href="college.html">College</a><a href="committees.html">Standing Committees</a><a href="blueback-tv.html" class="on">Blueback TV</a><a href="https://bluebackradio.com">Listen Live</a><a href="issue-0-print.html">E-Edition</a>
 </nav>
 <div id="alert" role="alert"></div>
