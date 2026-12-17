@@ -69,7 +69,7 @@ footer{text-align:center;color:#d8ecff;padding:30px 18px;border-top:1px solid #f
 </section>
 </main>
 <footer><img src="https://bluebackworldnews.com/hrm-logo.png" alt="Howard Rice Media" style="width:72px;height:auto;border-radius:12px;border:1px solid #c9a227;box-shadow:0 4px 18px rgba(0,0,0,.45);margin:0 auto 10px;display:block"><p><b>Publisher disclosure:</b> Blueback World News is published by Howard Rice, a City of Kansas City employee. Blueback properties are independent of any political campaign.</p>
-<p style="font-size:12px;opacity:.75;margin:4px 0">HRM logo by DJ Icey Roc (Sean Raspberry)</p><p>The Boom Boom Room — Creatives · Blueback World News · From Kansas City's Urban Core to the world.</p></footer>
+<p style="font-size:12px;opacity:.75;margin:4px 0">HRM logo by Sean Icyroc Raspberry</p><p>The Boom Boom Room — Creatives · Blueback World News · From Kansas City's Urban Core to the world.</p></footer>
 <script>
 document.querySelectorAll("#topbar a").forEach(a=>a.addEventListener("click",()=>document.getElementById("topbar").classList.remove("open")));
 document.getElementById('submitForm').addEventListener('submit',e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));const k='bwn-creatives';const a=JSON.parse(localStorage.getItem(k)||'[]');a.push({...d,at:new Date().toISOString()});localStorage.setItem(k,JSON.stringify(a));document.getElementById('msg').textContent='Saved on this device, '+d.name+'. Welcome to The Boom Boom Room — keep creating.';e.target.reset();});
