@@ -55,9 +55,29 @@ for bucket in buckets:
     if up.get("result", {}).get("jwt"):
         jwt = up["result"]["jwt"]
 
-worker_js = b"""export default { async fetch(request, env) {
+worker_js = b"""// Security headers added to every response (HTTPS-only, no sniffing, no framing by other sites).
+const SECURITY_HEADERS = {
+  'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
+  'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'SAMEORIGIN',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=()',
+  'Cross-Origin-Opener-Policy': 'same-origin',
+};
+function secure(res, path) {
+  const headers = new Headers(res.headers);
+  for (const [k, v] of Object.entries(SECURITY_HEADERS)) headers.set(k, v);
+  if (path.startsWith('/admin')) { headers.set('X-Robots-Tag', 'noindex, nofollow'); headers.set('Cache-Control', 'no-store'); }
+  return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
+}
+export default { async fetch(request, env) {
+  const url = new URL(request.url);
+  if (url.protocol === 'http:') { url.protocol = 'https:'; return Response.redirect(url.toString(), 301); }
+  const path = url.pathname;
+  return secure(await handle(request, env, path), path);
+} };
+async function handle(request, env, path) {
   const res = await env.ASSETS.fetch(request);
-  const path = new URL(request.url).pathname;
   if (path.endsWith('.jpg') || path.endsWith('.jpeg') || path.endsWith('.png') || path.endsWith('.mp4')) { const headers=new Headers(res.headers); headers.set('Content-Type', path.endsWith('.png') ? 'image/png' : path.endsWith('.mp4') ? 'video/mp4' : 'image/jpeg'); headers.delete('Content-Disposition'); return new Response(res.body,{status:res.status,statusText:res.statusText,headers}); }
   if (path === '/' || path.endsWith('/') || path.endsWith('.html') || !path.split('/').pop().includes('.')) {
     const headers = new Headers(res.headers);
@@ -66,7 +86,7 @@ worker_js = b"""export default { async fetch(request, env) {
     return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
   }
   return res;
-} };
+}
 """
 metadata = {
     "main_module": "worker.js",
