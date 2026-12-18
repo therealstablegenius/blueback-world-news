@@ -103,7 +103,7 @@ kbd{background:#0d1626;border:1px solid var(--line);border-radius:5px;padding:1p
 <button class="secondary" id="btnBack" title="Back 10s (←)">⏪ 10s</button>
 <button class="secondary" id="btnFwd" title="Forward 10s (→)">10s ⏩</button>
 <button id="btnLive" title="Live edge (L)">● Live</button>
-<button class="secondary" id="btnMute" title="Mute (M)">🔊</button>
+<button class="secondary" id="btnMute" title="Sound on/off (M)">🔇 Tap for sound</button>
 <input class="secondary" type="range" id="vol" min="0" max="100" value="80" aria-label="Volume">
 <select class="secondary" id="ccLang" aria-label="Caption language"><option value="">CC off</option><option value="en">English</option><option value="es">Español</option></select>
 <button class="secondary" id="btnClip" title="Copy clip link, last 60s">✂ Clip 60s</button>
@@ -214,12 +214,18 @@ function ytLive(u){const m=(u||'').match(/embed\/live_stream\?channel=([\w-]+)/)
 function preloadNext(url){ /* T-10 style preload of the standby deck */
  const id=ytId(url||'');const pl=((url||'').match(/[?&]playlist=([\w,-]+)/)||[])[1];if(id)deckB.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=0&rel=0&modestbranding=1'+(pl?'&playlist='+pl+'&loop=1':'');}
 function stopHls(){if(hls){hls.destroy();hls=null;}$('qualityRow').innerHTML='';}
+let soundOn=false;
+function ytListen(){try{deckB.contentWindow.postMessage(JSON.stringify({event:'listening',id:'blueback-tv'}),'*')}catch(e){}}
+function ytCmd(func,args){try{deckB.contentWindow.postMessage(JSON.stringify({event:'command',func:func,args:args||[]}),'*')}catch(e){}}
+function ytUnmute(){ytCmd('unMute');ytCmd('setVolume',[100]);ytCmd('playVideo');}
+function enableSound(){soundOn=true;deckA.muted=false;deckA.volume=1;const v=$('vol');if(v)v.value=100;const m=$('btnMute');if(m)m.textContent='🔊 Sound on';ytUnmute();}
+document.addEventListener('pointerdown',function once(){enableSound();},{once:true});
 function playUrl(url,title,sub){
  const id=ytId(url);
  $('nowBadge').innerHTML='<span class="livebadge">LIVE</span>';$('nowTitle').textContent=title;
  Failover.set(1);qoe('play',{title});
  const liveCh=ytLive(url);
- if(liveCh){stopHls();deckA.pause();deckB.src='https://www.youtube-nocookie.com/embed/live_stream?channel='+liveCh+'&autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1';setTimeout(()=>crossfade('B'),50);}
+ if(liveCh){stopHls();deckA.pause();deckB.src='https://www.youtube-nocookie.com/embed/live_stream?channel='+liveCh+'&autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1&enablejsapi=1&origin='+encodeURIComponent(location.origin);deckB.onload=()=>{ytListen();if(soundOn)setTimeout(ytUnmute,800)};setTimeout(()=>crossfade('B'),50);}
  else if(id){stopHls();deckA.pause();
   deckB.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1&enablejsapi=1&origin='+encodeURIComponent(location.origin);deckB.onload=()=>{try{deckB.contentWindow.postMessage(JSON.stringify({event:'listening',id:'blueback-tv'}),'*')}catch(e){}};
   setTimeout(()=>crossfade('B'),50);}
@@ -280,8 +286,8 @@ deckA.addEventListener('pause',()=>$('btnPlay').textContent='▶ Play');
 $('btnBack').onclick=()=>deckA.currentTime=Math.max(0,deckA.currentTime-10);
 $('btnFwd').onclick=()=>deckA.currentTime+=10;
 $('btnLive').onclick=()=>{if(deckA.seekable.length)deckA.currentTime=deckA.seekable.end(deckA.seekable.length-1);deckA.play().catch(()=>{});};
-$('vol').oninput=e=>{deckA.volume=e.target.value/100;deckA.muted=false;};
-$('btnMute').onclick=()=>{deckA.muted=!deckA.muted;$('btnMute').textContent=deckA.muted?'🔇':'🔊';};
+$('vol').oninput=e=>{deckA.volume=e.target.value/100;deckA.muted=false;soundOn=true;ytCmd('unMute');ytCmd('setVolume',[+e.target.value]);};
+$('btnMute').onclick=()=>{if(soundOn){soundOn=false;deckA.muted=true;ytCmd('mute');$('btnMute').textContent='🔇 Sound off';}else enableSound();};
 $('btnClip').onclick=async()=>{const end=Math.floor(deckA.currentTime||0),start=Math.max(0,end-60);
  const link=location.origin+location.pathname+'#clip='+start+'-'+end+(current?'&ch='+current:'');
  try{await navigator.clipboard.writeText(link);$('btnClip').textContent='✓ Link copied';}
