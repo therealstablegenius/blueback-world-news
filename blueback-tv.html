@@ -147,7 +147,7 @@ Planned server pieces, <b>not live yet</b>: chamber SRT/RTMP ingest, edge manife
 const BLUEBACK_TV_CONFIG={playoutStateUrl:"",scheduleApiUrl:"",asrCaptionsUrl:"",qoeBeaconUrl:"",ingestStatusUrl:""};
 const CHANNELS=[
  {n:1,name:"Blueback Main — Rotation",desc:"Movies + Granicus back-to-back rotation · Kansas City Bomber · committees · Kansas City Confidential (1952) · budget hearings · LIVE",url:"rotation"},
- {n:2,name:"Blueback Radio TV",desc:"Radio on camera",url:""},
+ {n:2,name:"Fountain City TV — KCMO Channel 2 LIVE",desc:"City of Kansas City government channel · council, committees, city programming · live stream",url:"https://www.youtube.com/embed/live_stream?channel=UCYYgwhGr1HSqRi_h5uPF2Kg"},
  {n:3,name:"Civic Record TV",desc:"Tuesday committees, Thursday council explained",url:""},
  {n:4,name:"SomethingGood KC",desc:"My Gifted Hands Catering on screen",url:""},
  {n:5,name:"Dreamcatchers",desc:"Stories, voice, the dream book",url:""},
@@ -316,4 +316,4 @@ document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(document
 $('btnControlsToggle').onclick=()=>{const c=$('controls'),open=c.classList.toggle('expanded');$('btnControlsToggle').setAttribute('aria-expanded',open);$('btnControlsToggle').textContent=open?'▴ Fewer controls':'▾ More controls';};
 renderChannels('');renderEPG();setInterval(renderEPG,60000);Failover.set(3,'');
 </script>
-<script>window.addEventListener("load",()=>setTimeout(()=>{try{if(!/ch=\d+/.test(location.hash))tune(1)}catch(e){}},600));</script></body></html>
+<script>window.addEventListener("load",()=>setTimeout(()=>{try{if(!/ch=\d+/.test(location.hash))tune(2)}catch(e){}},600));</script></body></html>
