@@ -97,7 +97,7 @@ kbd{background:#0d1626;border:1px solid var(--line);border-radius:5px;padding:1p
 <p class="src" id="slateSub">Pick a channel. “Stream pending” channels light up when their feed connects — no fake signal, ever.</p></div>
 </div>
 <div class="nowrow"><span id="nowBadge"></span><b id="nowTitle">No channel selected</b><span class="tierbadge" id="tierBadge">Tier 3 · Offline slate</span><span class="src" id="syncNote"></span></div>
-<div id="rotationBar" style="display:none;align-items:center;gap:8px;flex-wrap:wrap;background:#101b2e;border:1px solid #283754;border-radius:12px;padding:8px 10px;font:700 13px Arial"><span id="rotationNow"></span><span style="color:#bac9e1" id="rotationNext"></span><button id="btnRotationNext" style="margin-left:auto">Next ⏭</button><button id="btnRotationPause">Pause rotation</button></div>
+<div id="rotationBar" style="display:none;align-items:center;gap:8px;flex-wrap:wrap;background:#101b2e;border:1px solid #283754;border-radius:12px;padding:8px 10px;font:700 13px Arial"><span id="rotationNow"></span><span style="color:#bac9e1" id="rotationNext"></span><button id="btnRotationNext" style="margin-left:auto">Next ⏭</button></div>
 <div class="controls" id="controls">
 <button id="btnPlay" title="Play/Pause (Space)">▶ Play</button>
 <button class="secondary" id="btnBack" title="Back 10s (←)">⏪ 10s</button>
@@ -147,7 +147,7 @@ Planned server pieces, <b>not live yet</b>: chamber SRT/RTMP ingest, edge manife
 const BLUEBACK_TV_CONFIG={playoutStateUrl:"",scheduleApiUrl:"",asrCaptionsUrl:"",qoeBeaconUrl:"",ingestStatusUrl:""};
 const CHANNELS=[
  {n:1,name:"Blueback Main — Rotation",desc:"Movies + Granicus back-to-back rotation · Kansas City Bomber · committees · Kansas City Confidential (1952) · budget hearings · LIVE",url:"rotation"},
- {n:2,name:"Blueback Radio TV",desc:"Radio on camera — no 24/7 stream URL yet",url:""},
+ {n:2,name:"Blueback Radio TV",desc:"Radio on camera",url:""},
  {n:3,name:"Civic Record TV",desc:"Tuesday committees, Thursday council explained",url:""},
  {n:4,name:"SomethingGood KC",desc:"My Gifted Hands Catering on screen",url:""},
  {n:5,name:"Dreamcatchers",desc:"Stories, voice, the dream book",url:""},
@@ -167,7 +167,8 @@ const CHANNELS=[
  {n:23,name:"Youth Beat: Summer Activities — Jun 26, 2008",desc:"Kansas City Granicus archive \u00b7 view 21",url:"https://archive-video.granicus.com/kansascity/kansascity_e5364c3b-442e-43e3-b8d8-9ed4d58254a3.mp4"},
  {n:24,name:"Kansas City Bomber",desc:"Howard's pick · Blueback Main rotation",url:"https://www.youtube.com/watch?v=D3kGIiRRE-s"},
  {n:25,name:"Kansas City Confidential (1952)",desc:"Howard's pick · Blueback Main rotation",url:"https://www.youtube.com/watch?v=61nbSaU7ufc"},
- {n:26,name:"Kansas City Confidential — YouTube Movies",desc:"Age-restricted on YouTube (18+, sign-in) · not in Main loop · watch on YouTube",url:"https://www.youtube.com/watch?v=DZ8iORm4bOs"}
+ {n:26,name:"Kansas City Confidential — YouTube Movies",desc:"Age-restricted on YouTube (18+, sign-in) · not in Main loop · watch on YouTube",url:"https://www.youtube.com/watch?v=DZ8iORm4bOs"},
+ {n:27,name:"Fountain City TV — KCMO Channel 2 LIVE",desc:"City of Kansas City government channel · council, committees, city programming · live stream",url:"https://www.youtube.com/embed/live_stream?channel=UCYYgwhGr1HSqRi_h5uPF2Kg"}
 ];
 const EPG=[["6:00 AM","Morning Record","Main"],["9:00 AM","Tuesday Committees","Civic"],["12:00 PM","Midday Kansas City","Main"],["2:00 PM","Thursday Council (observe)","Civic"],["5:00 PM","SomethingGood Kitchen","SGKC"],["6:00 PM","Evening News","Main"],["7:00 PM","Youth & Schools","Youth"],["8:00 PM","Radio TV Live","Radio"],["10:00 PM","Dreamcatchers","Dream"],["11:00 PM","Late Record","Main"]];
 try{(JSON.parse(localStorage.getItem('bwn-tv-queue-additions')||'[]')).forEach(v=>CHANNELS.push({n:CHANNELS.length+1,name:v.name,desc:(v.desc||'Added by Howard Rice')+' · manual queue (this device)',url:v.url}))}catch(e){}
@@ -200,7 +201,7 @@ function qoe(event,data){ /* privacy-first stub: no PII, no-op until endpoint se
  try{navigator.sendBeacon(BLUEBACK_TV_CONFIG.qoeBeaconUrl,JSON.stringify({event,data,ts:nowMs()}));}catch(e){}}
 function renderChannels(filter){const f=(filter||'').toLowerCase();
  $('channels').innerHTML=CHANNELS.filter(c=>!f||(c.name+' '+c.desc).toLowerCase().includes(f)).map(c=>
- `<button class="chan ${current===c.n||(rotationOn&&rotationItem(rotationIdx).n===c.n)?'on':''}" onclick="tune(${c.n})">${c.n} · ${c.name} ${rotationOn&&rotationItem(rotationIdx).n===c.n?'· NOW':rotationOn&&rotationItem(rotationIdx+1).n===c.n?'· NEXT':c.url?'· LIVE':'· stream pending'}<small>${c.desc}</small></button>`).join('')||'<p class="src">No match.</p>';}
+ `<button class="chan ${current===c.n||(rotationOn&&rotationItem(rotationIdx).n===c.n)?'on':''}" onclick="tune(${c.n})">${c.n} · ${c.name} ${rotationOn&&rotationItem(rotationIdx).n===c.n?'· NOW':rotationOn&&rotationItem(rotationIdx+1).n===c.n?'· NEXT':c.url?'· LIVE':'· coming soon'}<small>${c.desc}</small></button>`).join('')||'<p class="src">No match.</p>';}
 function renderEPG(){const now=new Date(new Date(nowMs()).toLocaleString('en-US',{timeZone:'America/Chicago'}));
  const mins=now.getHours()*60+now.getMinutes();let cur=-1;
  EPG.forEach((e,i)=>{const m=e[0].match(/(\d+):(\d+) (AM|PM)/);let h=+m[1]%12;if(m[3]==='PM')h+=12;if(h*60+ +m[2]<=mins)cur=i;});
@@ -208,7 +209,8 @@ function renderEPG(){const now=new Date(new Date(nowMs()).toLocaleString('en-US'
 /* Dual-deck: A=HLS/video, B=YouTube iframe. Preload inactive deck, 500ms dissolve. */
 function crossfade(to){deckA.classList.toggle('active',to==='A');deckB.classList.toggle('active',to==='B');
  slate.style.opacity=to==='slate'?'1':'0';slate.style.pointerEvents=to==='slate'?'auto':'none';activeDeck=to;}
-function ytId(u){const m=u.match(/(?:youtube\.com\/(?:watch\?v=|live\/|embed\/)|youtu\.be\/)([\w-]{6,})/);return m?m[1]:null;}
+function ytId(u){if(/embed\/live_stream\?channel=/.test(u))return null;const m=u.match(/(?:youtube\.com\/(?:watch\?v=|live\/|embed\/)|youtu\.be\/)([\w-]{6,})/);return m?m[1]:null;}
+function ytLive(u){const m=(u||'').match(/embed\/live_stream\?channel=([\w-]+)/);return m?m[1]:null;}
 function preloadNext(url){ /* T-10 style preload of the standby deck */
  const id=ytId(url||'');const pl=((url||'').match(/[?&]playlist=([\w,-]+)/)||[])[1];if(id)deckB.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=0&rel=0&modestbranding=1'+(pl?'&playlist='+pl+'&loop=1':'');}
 function stopHls(){if(hls){hls.destroy();hls=null;}$('qualityRow').innerHTML='';}
@@ -216,7 +218,9 @@ function playUrl(url,title,sub){
  const id=ytId(url);
  $('nowBadge').innerHTML='<span class="livebadge">LIVE</span>';$('nowTitle').textContent=title;
  Failover.set(1);qoe('play',{title});
- if(id){stopHls();deckA.pause();
+ const liveCh=ytLive(url);
+ if(liveCh){stopHls();deckA.pause();deckB.src='https://www.youtube-nocookie.com/embed/live_stream?channel='+liveCh+'&autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1';setTimeout(()=>crossfade('B'),50);}
+ else if(id){stopHls();deckA.pause();
   deckB.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1&enablejsapi=1&origin='+encodeURIComponent(location.origin);deckB.onload=()=>{try{deckB.contentWindow.postMessage(JSON.stringify({event:'listening',id:'blueback-tv'}),'*')}catch(e){}};
   setTimeout(()=>crossfade('B'),50);}
  else if(/granicus\.com\/player\//.test(url)){stopHls();deckA.pause();deckB.src=url;setTimeout(()=>crossfade('B'),50);}
@@ -243,20 +247,17 @@ function rotationItem(i){return CHANNELS.find(c=>c.n===MAIN_ROTATION[(i+MAIN_ROT
 function renderRotation(){const bar=$('rotationBar');if(!rotationOn){bar.style.display='none';return;}
  bar.style.display='flex';const cur=rotationItem(rotationIdx),nxt=rotationItem(rotationIdx+1);
  $('rotationNow').innerHTML='<span class="livebadge">NOW</span> '+cur.name;
- $('rotationNext').textContent='Next up: '+nxt.name+(rotationPaused?' · rotation paused':' · auto-advance on');
- $('btnRotationPause').textContent=rotationPaused?'Resume rotation':'Pause rotation';renderChannels($('finder').value);}
+ $('rotationNext').textContent='Next up: '+nxt.name+' · plays without stopping';
+renderChannels($('finder').value);}
 function playRotationItem(){clearTimeout(rotationTimer);const c=rotationItem(rotationIdx);current=1;
  playUrl(c.url,'Blueback Main — '+c.name);renderRotation();
  /* Granicus player gives no end event: rotate after a 15-min segment.
     YouTube movies advance on their ended event (below). */
- if(/granicus\.com\/player\//.test(c.url)&&!rotationPaused)rotationTimer=setTimeout(advanceRotation,15*60*1000);}
-function advanceRotation(){if(!rotationOn||rotationPaused)return;rotationIdx=(rotationIdx+1)%MAIN_ROTATION.length;playRotationItem();}
+ if(/granicus\.com\/player\//.test(c.url))rotationTimer=setTimeout(advanceRotation,15*60*1000);}
+function advanceRotation(){if(!rotationOn)return;rotationIdx=(rotationIdx+1)%MAIN_ROTATION.length;playRotationItem();}
 function startRotation(){rotationOn=true;rotationPaused=false;rotationIdx=0;playRotationItem();}
 function stopRotation(){rotationOn=false;clearTimeout(rotationTimer);const b=$('rotationBar');if(b)b.style.display='none';}
 $('btnRotationNext').onclick=()=>{if(rotationOn){rotationIdx=(rotationIdx+1)%MAIN_ROTATION.length;playRotationItem();}};
-$('btnRotationPause').onclick=()=>{rotationPaused=!rotationPaused;clearTimeout(rotationTimer);
- if(!rotationPaused&&/granicus\.com\/player\//.test(rotationItem(rotationIdx).url))rotationTimer=setTimeout(advanceRotation,15*60*1000);
- renderRotation();};
 deckA.addEventListener('ended',()=>{if(rotationOn)advanceRotation();});
 window.addEventListener('message',e=>{if(!/youtube(-nocookie)?\.com$/.test(new URL(e.origin).hostname))return;
  try{const d=typeof e.data==='string'?JSON.parse(e.data):e.data;
@@ -264,8 +265,8 @@ window.addEventListener('message',e=>{if(!/youtube(-nocookie)?\.com$/.test(new U
 function tune(n){const c=CHANNELS.find(x=>x.n===n);if(!c)return;if(n===1){current=1;startRotation();return;}stopRotation();current=n;renderChannels($('finder').value);
  if(c.url){playUrl(c.url,c.name);return;}
  stopHls();deckA.pause();deckB.removeAttribute('src');crossfade('slate');
- $('slateText').textContent=c.name;$('slateSub').textContent=c.desc+' — stream pending. Paste a feed in More, or check back when this channel lights up.';
- $('nowBadge').innerHTML='';$('nowTitle').textContent=c.name+' — stream pending';
+ $('slateText').textContent=c.name;$('slateSub').textContent=c.desc+' — coming soon on Blueback TV.';
+ $('nowBadge').innerHTML='';$('nowTitle').textContent=c.name+' — coming soon';
  Failover.set(3,'');}
 function applyCC(){const lang=$('ccLang').value;const t=deckA.textTracks;
  for(let i=0;i<t.length;i++)t[i].mode=(lang&&t[i].language.startsWith(lang))?'showing':'hidden';}
@@ -310,9 +311,9 @@ document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(document
  else if(k==='p'||k==='P')$('btnPiP').click();else if(k==='l'||k==='L')$('btnLive').click();
  else if(k==='s'||k==='S')$('btnStats').click();else if(/^[1-9]$/.test(k))tune(+k);});
 /* Deep link: #clip=start-end&ch=n */
-(function(){const m=location.hash.match(/clip=(\d+)-(\d+)/);const ch=location.hash.match(/ch=(\d)/);
+(function(){const m=location.hash.match(/clip=(\d+)-(\d+)/);const ch=location.hash.match(/ch=(\d+)/);
  if(ch)tune(+ch[1]);if(m&&activeDeck==='A')deckA.currentTime=+m[1];})();
 $('btnControlsToggle').onclick=()=>{const c=$('controls'),open=c.classList.toggle('expanded');$('btnControlsToggle').setAttribute('aria-expanded',open);$('btnControlsToggle').textContent=open?'▴ Fewer controls':'▾ More controls';};
 renderChannels('');renderEPG();setInterval(renderEPG,60000);Failover.set(3,'');
 </script>
-<script>window.addEventListener("load",()=>setTimeout(()=>{try{tune(1)}catch(e){}},600));</script></body></html>
+<script>window.addEventListener("load",()=>setTimeout(()=>{try{if(!/ch=\d+/.test(location.hash))tune(1)}catch(e){}},600));</script></body></html>
