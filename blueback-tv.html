@@ -171,7 +171,32 @@ const CHANNELS=[
  {n:27,name:"Fountain City TV — KCMO Channel 2 LIVE",desc:"City of Kansas City government channel · council, committees, city programming · live stream",url:"https://www.youtube.com/embed/live_stream?channel=UCYYgwhGr1HSqRi_h5uPF2Kg"}
 ];
 const EPG=[["6:00 AM","Morning Record","Main"],["9:00 AM","Tuesday Committees","Civic"],["12:00 PM","Midday Kansas City","Main"],["2:00 PM","Thursday Council (observe)","Civic"],["5:00 PM","SomethingGood Kitchen","SGKC"],["6:00 PM","Evening News","Main"],["7:00 PM","Youth & Schools","Youth"],["8:00 PM","Radio TV Live","Radio"],["10:00 PM","Dreamcatchers","Dream"],["11:00 PM","Late Record","Main"]];
-try{(JSON.parse(localStorage.getItem('bwn-tv-queue-additions')||'[]')).forEach(v=>CHANNELS.push({n:CHANNELS.length+1,name:v.name,desc:(v.desc||'Added by Howard Rice')+' · manual queue (this device)',url:v.url}))}catch(e){}
+/* TV queue loader — Admin (admin.html, addTv) saves {title,desc,url} under
+   'bwn-tv-queue-additions'. ROOT-CAUSE FIX (2026-12-21): the player used to
+   read v.name while Admin writes v.title, so every queued item loaded with
+   name=undefined and never showed/played properly. Now: accept name OR
+   title, require a playable http(s) URL, skip malformed/duplicate entries,
+   number from the highest existing channel (no collisions), and list
+   queued items in the EPG. ytId/ytLive are hoisted function declarations. */
+function escHtml(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function playableQueueUrl(u){u=String(u||'').trim();if(!/^https?:\/\//i.test(u))return '';
+ if(ytId(u)||ytLive(u))return u;if(/granicus\.com\/player\//.test(u))return u;
+ if(/youtube\.com\/embed\//.test(u))return u;if(/\.(m3u8|mp4)($|\?)/i.test(u))return u;return '';}
+try{
+ const qRaw=JSON.parse(localStorage.getItem('bwn-tv-queue-additions')||'[]');
+ const qList=Array.isArray(qRaw)?qRaw:[];
+ const qSeen=new Set(CHANNELS.map(c=>String(c.url||'').trim()));
+ let qNext=CHANNELS.reduce((m,c)=>Math.max(m,c.n||0),0);
+ qList.forEach(v=>{
+  if(!v||typeof v!=='object')return;
+  const qName=String(v.name||v.title||'').trim();
+  const qUrl=playableQueueUrl(v.url);
+  if(!qName||!qUrl||qSeen.has(qUrl))return;
+  qSeen.add(qUrl);qNext+=1;
+  CHANNELS.push({n:qNext,name:qName,desc:(String(v.desc||'').trim()||'Added by Howard Rice')+' · manual queue (this device)',url:qUrl,queue:true});
+ });
+ CHANNELS.filter(c=>c.queue).forEach(c=>EPG.push(["Queued",c.name,"Ch "+c.n]));
+}catch(e){}
 const $=id=>document.getElementById(id);
 const deckA=$('deckA'),deckB=$('deckB'),slate=$('slate');
 let hls=null,activeDeck='A',current=null,sleepTimer=null,clockOffset=0;
@@ -201,11 +226,11 @@ function qoe(event,data){ /* privacy-first stub: no PII, no-op until endpoint se
  try{navigator.sendBeacon(BLUEBACK_TV_CONFIG.qoeBeaconUrl,JSON.stringify({event,data,ts:nowMs()}));}catch(e){}}
 function renderChannels(filter){const f=(filter||'').toLowerCase();
  $('channels').innerHTML=CHANNELS.filter(c=>!f||(c.name+' '+c.desc).toLowerCase().includes(f)).map(c=>
- `<button class="chan ${current===c.n||(rotationOn&&rotationItem(rotationIdx).n===c.n)?'on':''}" onclick="tune(${c.n})">${c.n} · ${c.name} ${rotationOn&&rotationItem(rotationIdx).n===c.n?'· NOW':rotationOn&&rotationItem(rotationIdx+1).n===c.n?'· NEXT':c.url?'· LIVE':'· coming soon'}<small>${c.desc}</small></button>`).join('')||'<p class="src">No match.</p>';}
+ `<button class="chan ${current===c.n||(rotationOn&&rotationItem(rotationIdx).n===c.n)?'on':''}" onclick="tune(${c.n})">${c.n} · ${escHtml(c.name)} ${rotationOn&&rotationItem(rotationIdx).n===c.n?'· NOW':rotationOn&&rotationItem(rotationIdx+1).n===c.n?'· NEXT':c.url?'· LIVE':'· coming soon'}<small>${escHtml(c.desc)}</small></button>`).join('')||'<p class="src">No match.</p>';}
 function renderEPG(){const now=new Date(new Date(nowMs()).toLocaleString('en-US',{timeZone:'America/Chicago'}));
  const mins=now.getHours()*60+now.getMinutes();let cur=-1;
- EPG.forEach((e,i)=>{const m=e[0].match(/(\d+):(\d+) (AM|PM)/);let h=+m[1]%12;if(m[3]==='PM')h+=12;if(h*60+ +m[2]<=mins)cur=i;});
- $('epg').innerHTML='<tr><th>CT</th><th>Program</th><th>Ch</th></tr>'+EPG.map((e,i)=>`<tr class="${i===cur?'now':''}"><td>${e[0]}</td><td>${e[1]}${i===cur?' · ON NOW':''}</td><td>${e[2]}</td></tr>`).join('');}
+ EPG.forEach((e,i)=>{const m=e[0].match(/(\d+):(\d+) (AM|PM)/);if(!m)return;let h=+m[1]%12;if(m[3]==='PM')h+=12;if(h*60+ +m[2]<=mins)cur=i;});
+ $('epg').innerHTML='<tr><th>CT</th><th>Program</th><th>Ch</th></tr>'+EPG.map((e,i)=>`<tr class="${i===cur?'now':''}"><td>${escHtml(e[0])}</td><td>${escHtml(e[1])}${i===cur?' · ON NOW':''}</td><td>${escHtml(e[2])}</td></tr>`).join('');}
 /* Dual-deck: A=HLS/video, B=YouTube iframe. Preload inactive deck, 500ms dissolve. */
 function crossfade(to){deckA.classList.toggle('active',to==='A');deckB.classList.toggle('active',to==='B');
  slate.style.opacity=to==='slate'?'1':'0';slate.style.pointerEvents=to==='slate'?'auto':'none';activeDeck=to;}
@@ -252,7 +277,7 @@ let rotationOn=false,rotationIdx=0,rotationTimer=null,rotationPaused=false;
 function rotationItem(i){return CHANNELS.find(c=>c.n===MAIN_ROTATION[(i+MAIN_ROTATION.length)%MAIN_ROTATION.length]);}
 function renderRotation(){const bar=$('rotationBar');if(!rotationOn){bar.style.display='none';return;}
  bar.style.display='flex';const cur=rotationItem(rotationIdx),nxt=rotationItem(rotationIdx+1);
- $('rotationNow').innerHTML='<span class="livebadge">NOW</span> '+cur.name;
+ $('rotationNow').innerHTML='<span class="livebadge">NOW</span> '+escHtml(cur.name);
  $('rotationNext').textContent='Next up: '+nxt.name+' · plays without stopping';
 renderChannels($('finder').value);}
 function playRotationItem(){clearTimeout(rotationTimer);const c=rotationItem(rotationIdx);current=1;
@@ -322,4 +347,8 @@ document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(document
 $('btnControlsToggle').onclick=()=>{const c=$('controls'),open=c.classList.toggle('expanded');$('btnControlsToggle').setAttribute('aria-expanded',open);$('btnControlsToggle').textContent=open?'▴ Fewer controls':'▾ More controls';};
 renderChannels('');renderEPG();setInterval(renderEPG,60000);Failover.set(3,'');
 </script>
-<script>window.addEventListener("load",()=>setTimeout(()=>{try{if(!/ch=\d+/.test(location.hash))tune(2)}catch(e){}},600));</script></body></html>
+<script>/* Howard 2026-12-21: shows play ON ROTATION by default — open on Ch 1
+   Blueback Main rotation (back-to-back, advancing, wrapping). A #ch=n deep
+   link still wins (handled in the main script); a manual channel pick stops
+   rotation and stays put; picking Ch 1 restarts rotation. */
+window.addEventListener("load",()=>setTimeout(()=>{try{if(!/ch=\d+/.test(location.hash))tune(1)}catch(e){}},600));</script></body></html>
