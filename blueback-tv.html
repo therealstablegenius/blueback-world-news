@@ -103,7 +103,7 @@ kbd{background:#0d1626;border:1px solid var(--line);border-radius:5px;padding:1p
 <p id="slateText">The record, opened — on air.</p>
 <p class="src" id="slateSub">Pick a channel. “Stream pending” channels light up when their feed connects — no fake signal, ever.</p></div>
 </div>
-<div id="newsticker" role="region" aria-label="Blueback World News headlines"><span class="nt-label">Blueback World News Headlines</span><span class="nt-date">Thu Dec. 24, 2026</span><a id="ntLink" href="https://bluebackworldnews.com/">Farm Bill signed into law Dec. 23 — SNAP cost-share shift delayed to Oct. 2029, year-round E15 permanent</a></div>
+<div id="newsticker" role="region" aria-label="Blueback World News headlines"><span class="nt-label">Blueback World News Headlines</span><span class="nt-date">Fri Dec. 25, 2026</span><a id="ntLink" href="https://bluebackworldnews.com/">Merry Christmas from Blueback World News — Kansas City sunny and 50° today, no weather alerts</a></div>
 <div class="nowrow"><span id="nowBadge"></span><b id="nowTitle">No channel selected</b><span class="tierbadge" id="tierBadge">Tier 3 · Offline slate</span><span class="src" id="syncNote"></span></div>
 <div id="rotationBar" style="display:none;align-items:center;gap:8px;flex-wrap:wrap;background:#101b2e;border:1px solid #283754;border-radius:12px;padding:8px 10px;font:700 13px Arial"><span id="rotationNow"></span><span style="color:#bac9e1" id="rotationNext"></span><button id="btnRotationNext" style="margin-left:auto">Next ⏭</button></div>
 <div class="controls" id="controls">
@@ -367,13 +367,14 @@ window.addEventListener("load",()=>setTimeout(()=>{try{if(!/ch=\d+/.test(locatio
    Display only — touches no channel, rotation, queue, or sound code. */
 (function(){
  var H=[
-  "Farm Bill signed into law Dec. 23 — SNAP cost-share shift delayed to Oct. 2029, year-round E15 permanent",
-  "Snow crews in 24-hour operations through Christmas Eve — Zero KC warming beds: 816-513-3699",
-  "Christmas Eve flights: 3,296 delays / 501 cancellations nationally by midday — check KCI before you go",
-  "Evergy: up to 35,000 lost power in the storm; outages continued into midday Dec. 23",
-  "Patriots 23, Chiefs 20 — final at Arrowhead",
-  "Overland Park: charges filed in family shooting — allegations only, bond $1M",
-  "Jan. 5 committees: NPD agenda published (9 items); Finance agenda still pending"
+  "Merry Christmas from Blueback World News — Kansas City sunny and 50° today, no weather alerts",
+  "49ers rule out four starters for Sunday at Arrowhead — Evans, Samuel, Lenoir, Puni out; Chiefs designations still to come",
+  "Christmas Day flights: more than 360 cancellations / 1,860 delays by early afternoon — check your flight before heading to KCI",
+  "Salvation Army delivered 1,000+ Christmas dinners to KC seniors and homebound neighbors",
+  "Russia–Ukraine Christmas ceasefire expired this afternoon — no major long-range strikes confirmed; no extension agreed",
+  "Farm Bill is law — signed Dec. 23; SNAP cost-share shift delayed to Oct. 2029",
+  "Jan. 5 committees: NPD agenda published (9 items); Finance agenda still pending",
+  "Overland Park: charges filed in family shooting — allegations only, bond $1M"
  ];
  var el=document.getElementById('ntLink'),bar=document.getElementById('newsticker');
  if(!el||!bar)return;
