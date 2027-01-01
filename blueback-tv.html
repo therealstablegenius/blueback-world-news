@@ -103,7 +103,7 @@ kbd{background:#0d1626;border:1px solid var(--line);border-radius:5px;padding:1p
 <p id="slateText">The record, opened — on air.</p>
 <p class="src" id="slateSub">Pick a channel. “Stream pending” channels light up when their feed connects — no fake signal, ever.</p></div>
 </div>
-<div id="newsticker" role="region" aria-label="Blueback World News headlines"><span class="nt-label">Blueback World News Headlines</span><span class="nt-date">Tue Dec. 29, 2026</span><a id="ntLink" href="https://bluebackworldnews.com/">Dense Fog Advisory for Kansas City through Wednesday 9 a.m. — fog overnight, slow down for the morning commute</a></div>
+<div id="newsticker" role="region" aria-label="Blueback World News headlines"><span class="nt-label">Blueback World News Headlines</span><span class="nt-date">Fri Jan. 1, 2027</span><a id="ntLink" href="https://bluebackworldnews.com/">Town House seniors stay — Jan. 21 is the new deadline for management to fix conditions at the KCK senior building</a></div>
 <div class="nowrow"><span id="nowBadge"></span><b id="nowTitle">No channel selected</b><span class="tierbadge" id="tierBadge">Tier 3 · Offline slate</span><span class="src" id="syncNote"></span></div>
 <div id="rotationBar" style="display:none;align-items:center;gap:8px;flex-wrap:wrap;background:#101b2e;border:1px solid #283754;border-radius:12px;padding:8px 10px;font:700 13px Arial"><span id="rotationNow"></span><span style="color:#bac9e1" id="rotationNext"></span><button id="btnRotationNext" style="margin-left:auto">Next ⏭</button></div>
 <div class="controls" id="controls">
@@ -368,14 +368,14 @@ window.addEventListener("load",()=>setTimeout(()=>{try{if(!/ch=\d+/.test(locatio
    Display only — touches no channel, rotation, queue, or sound code. */
 (function(){
  var H=[
-  "Dense Fog Advisory for Kansas City through Wednesday 9 a.m. — fog overnight, slow down for the morning commute",
-  "Federal judge strikes down four limits on Medicaid medical exemptions — the work rules themselves still take effect Jan. 1",
-  "Chiefs defense held San Francisco to season lows: 9 points, 221 yards — Mahomes' 105th win ties Peyton Manning",
-  "KCPD identifies Manchester Ave. victims: Rodney D. Landers Jr., 22, and Levon R. Williams, 22 — tips to 816-474-TIPS",
-  "Nor'easter recovery: 500,000+ still without power Tuesday, at least 3 dead — East Coast flights recovering, check KCI connections",
-  "Russia and Ukraine to exchange 1,400 prisoners Dec. 30–31, final part of a 3,400-prisoner swap",
-  "Britain says it cannot support the U.S. strike on Cuba, citing lack of evidence",
-  "Jan. 5 committees: Transportation and Neighborhood agendas final; Finance agenda still pending"
+  "Town House seniors stay — Jan. 21 is the new deadline for management to fix conditions at the KCK senior building",
+  "Rose Parade confirmed for Saturday Jan. 2, 8 a.m. Pacific — Blue Springs' Golden Regiment marches in the lineup",
+  "Stacy Lake sworn in today as Jackson County Executive — 2027 budget due by Jan. 31, county-wide audit comes first",
+  "KCPD's year-end tally: 131 homicides in 2026, down from 139 in 2025 — the department's own count",
+  "One dead, three hurt in Wednesday-night shooting on The Paseo — no one in custody; tips to homicide detectives at 816-234-5043",
+  "Chiefs at Chargers Saturday 7 p.m. CT on Peacock — Worthy, Anudike-Uzomah, Canady and Norman-Lott ruled out",
+  "Weather: fog around the metro this morning and again tonight, no watches or warnings; gusty winds Saturday–Sunday ahead of Sunday rain",
+  "Tuesday Jan. 5 committees at City Hall: all 22 items in layman's terms on the front page"
  ];
  var el=document.getElementById('ntLink'),bar=document.getElementById('newsticker');
  if(!el||!bar)return;
